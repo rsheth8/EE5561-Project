@@ -11,6 +11,12 @@ Design choices (ours): one spatial gate channel (interpretable, unlike AHDRNet's
 CxHxW masks); separate gate parameters for i=1 and i=3 (mirrors AHDRNet's separate
 attention modules); last gate conv initialised to weight 0, bias 0 so g = 0.5*v at
 start. M2 and M3 have identical parameters; only the cue channels differ.
+
+Dec 15 cue ablations (plan step 7), same parameters, trained from scratch:
+    M3E exposure only : c_i = [q_ref, q_i^w, 1, 1]
+    M3F flow-related  : c_i = [1, 1, v_i, r_i]   (validity cue + FB consistency; does not isolate r)
+The hard validity multiplier v_i is a separate input (`valid`), so every mode keeps g = 0
+outside the valid warp region. M2 = mode "none", M3 = mode "all" (code paths unchanged).
 """
 from __future__ import annotations
 
@@ -34,10 +40,24 @@ class Gate(nn.Module):
         return v * torch.sigmoid(self.c2(h))
 
 
+CUE_MODES = {  # which of [q_ref, q_i^w, v_i, r_i] the gate sees; the others are 1
+    "none": (False, False, False, False),
+    "exposure": (True, True, False, False),
+    "flow": (False, False, True, True),
+    "all": (True, True, True, True),
+}
+
+
 class GatedAHDRNet(nn.Module):
-    def __init__(self, constant_cues: bool, ch: int = 64, **kw):
+    def __init__(self, constant_cues: bool | None = None, ch: int = 64, cue_mode: str | None = None, **kw):
         super().__init__()
-        self.constant_cues = constant_cues
+        if cue_mode is None:
+            cue_mode = "none" if constant_cues else "all"
+        if cue_mode not in CUE_MODES:
+            raise ValueError(f"cue_mode {cue_mode!r} not in {list(CUE_MODES)}")
+        self.cue_mode = cue_mode
+        self.constant_cues = cue_mode == "none"
+        self._keep = CUE_MODES[cue_mode]
         self.enc = Encoder(6, ch)
         self.gate1 = Gate(ch)
         self.gate3 = Gate(ch)
@@ -51,7 +71,13 @@ class GatedAHDRNet(nn.Module):
         for k, (i, gate) in enumerate(((0, self.gate1), (2, self.gate3))):
             zo = self.enc(feat[:, i])
             zw = self.enc(featw[:, i])
-            c = torch.ones_like(cues[:, k]) if self.constant_cues else cues[:, k]
+            if self.cue_mode == "none":
+                c = torch.ones_like(cues[:, k])
+            elif self.cue_mode == "all":
+                c = cues[:, k]
+            else:
+                keep = torch.tensor(self._keep, device=cues.device).view(1, 4, 1, 1)
+                c = torch.where(keep, cues[:, k], torch.ones_like(cues[:, k]))
             g = gate(z2, zo, zw, c, valid[:, k])
             out_z.append(g * zw + (1 - g) * zo)
             gates.append(g)

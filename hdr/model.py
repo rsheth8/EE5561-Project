@@ -123,10 +123,14 @@ def build_model(variant: str) -> nn.Module:
     variant = variant.upper()
     if variant in ("M0", "M1"):
         return AHDRNet()
-    if variant in ("M2", "M3"):
+    if variant in ("M2", "M3", "M3E", "M3F"):
         from .gate import GatedAHDRNet
 
-        return GatedAHDRNet(constant_cues=(variant == "M2"))
+        return GatedAHDRNet(cue_mode={"M2": "none", "M3": "all", "M3E": "exposure", "M3F": "flow"}[variant])
+    if variant == "M1C":
+        from .capacity import AdaptedAHDRNet
+
+        return AdaptedAHDRNet()
     raise ValueError(variant)
 
 
@@ -135,6 +139,6 @@ def model_forward(model: nn.Module, variant: str, batch: dict):
     variant = variant.upper()
     if variant == "M0":
         return model(batch["feat"]), None
-    if variant == "M1":
+    if variant in ("M1", "M1C"):
         return model(batch["featw"]), None
     return model(batch["feat"], batch["featw"], batch["cues"], batch["valid"])
