@@ -1,0 +1,74 @@
+{
+  "checked": "2026-12-15T17:30:44",
+  "checkpoints": {
+    "M0": {
+      "frozen_sha256": "7d67b9a8d04dd358e080b8eb1969bc6e2b6281ff0c004514a14a4fcc772fd97d",
+      "msi_store": {
+        "path": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M0/20261123-150849/step_050000.pt",
+        "exists": true,
+        "sha256": "7d67b9a8d04dd358e080b8eb1969bc6e2b6281ff0c004514a14a4fcc772fd97d",
+        "match": true
+      },
+      "repo_release": {
+        "path": "release/checkpoints/pilot_M0/20261123-150849/step_050000.pt",
+        "exists": true,
+        "sha256": "7d67b9a8d04dd358e080b8eb1969bc6e2b6281ff0c004514a14a4fcc772fd97d",
+        "match": true
+      }
+    },
+    "M1": {
+      "frozen_sha256": "9854108121411b5006a445553cbb0b274e5fb1670ac0638c5f41091464ea6e31",
+      "msi_store": {
+        "path": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M1/20261123-152837/step_050000.pt",
+        "exists": true,
+        "sha256": "9854108121411b5006a445553cbb0b274e5fb1670ac0638c5f41091464ea6e31",
+        "match": true
+      },
+      "repo_release": {
+        "path": "release/checkpoints/pilot_M1/20261123-152837/step_050000.pt",
+        "exists": true,
+        "sha256": "9854108121411b5006a445553cbb0b274e5fb1670ac0638c5f41091464ea6e31",
+        "match": true
+      }
+    },
+    "M2": {
+      "frozen_sha256": "0ffedf95657542d64bd18ba5aa15801abba38c3b9042810f4d8e05597312c537",
+      "msi_store": {
+        "path": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M2/20261123-152844/step_050000.pt",
+        "exists": true,
+        "sha256": "0ffedf95657542d64bd18ba5aa15801abba38c3b9042810f4d8e05597312c537",
+        "match": true
+      },
+      "repo_release": {
+        "path": "release/checkpoints/pilot_M2/20261123-152844/step_050000.pt",
+        "exists": true,
+        "sha256": "0ffedf95657542d64bd18ba5aa15801abba38c3b9042810f4d8e05597312c537",
+        "match": true
+      }
+    },
+    "M3": {
+      "frozen_sha256": "851763d23aaf0beb81666956e12636efe41c43aa627e27672fa0c85970c88564",
+      "msi_store": {
+        "path": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M3/20261123-153159/step_050000.pt",
+        "exists": true,
+        "sha256": "851763d23aaf0beb81666956e12636efe41c43aa627e27672fa0c85970c88564",
+        "match": true
+      },
+      "repo_release": {
+        "path": "release/checkpoints/pilot_M3/20261123-153159/step_050000.pt",
+        "exists": true,
+        "sha256": "851763d23aaf0beb81666956e12636efe41c43aa627e27672fa0c85970c88564",
+        "match": true
+      }
+    }
+  },
+  "env": {
+    "python": "3.11.13",
+    "torch": "2.7.1+cu126",
+    "cuda": "12.6",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6",
+    "venv_equals_requirements_txt": true
+  },
+  "code_unchanged_since_9f83e01_hdr": true
+}

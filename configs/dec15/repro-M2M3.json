@@ -1,0 +1,10 @@
+{
+  "split": "configs/split.json",
+  "scenes": "val",
+  "entries": [
+    {"name": "M2", "variant": "M2", "exp": "pilot_M2", "run_dir": "runs/pilot_M2/20261123-152844", "step": 50000},
+    {"name": "M3", "variant": "M3", "exp": "pilot_M3", "run_dir": "runs/pilot_M3/20261123-153159", "step": 50000}
+  ],
+  "save_outputs": true,
+  "dec15_note": "Plan step 3.5: re-evaluate the frozen M2/M3 checkpoints and compare with runs/variants-eval-v1/20261123-223749 outputs."
+}
