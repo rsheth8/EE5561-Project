@@ -16,6 +16,9 @@ STORE="${HDR_STORE:-/projects/standard/ee5561/shared/zha00175_hdr}"
 SNAP="$STORE/code_snapshots/$SHA"
 if [ ! -d "$SNAP" ]; then
   git worktree add --detach "$SNAP" "$SHA" >/dev/null
-  for x in runs cache raw downloads .venv; do ln -s "$MAIN/$x" "$SNAP/$x"; done
+  # runs/ is tracked in git, so the worktree has a real runs/ dir: replace it with the link
+  # (the worktree is disposable; its "deleted runs/" status is expected).
+  for x in runs cache raw downloads .venv; do rm -rf "${SNAP:?}/$x"; ln -s "$MAIN/$x" "$SNAP/$x"; done
+  [ "$(readlink -f "$SNAP/runs")" = "$(readlink -f "$MAIN/runs")" ] || { echo "runs link failed" >&2; exit 1; }
 fi
 exec "$SNAP/launch/run_on_gpu.sh" "$@"
