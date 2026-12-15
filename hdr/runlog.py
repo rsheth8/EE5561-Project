@@ -103,7 +103,7 @@ def big_dir(rd: Path, name: str) -> Path:
         return d
     if STORE.exists():
         try:
-            rel = rd.relative_to(REPO / "runs")
+            rel = rd.relative_to((REPO / "runs").resolve())
         except ValueError:
             rel = Path(rd.name)
         real = STORE / name / rel

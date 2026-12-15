@@ -166,7 +166,7 @@ def main():
     if not ckdir.exists():
         store = Path(os.environ.get("HDR_STORE", "/projects/standard/ee5561/shared/zha00175_hdr"))
         if store.exists():  # big files live in project space (home quota); symlink from the run dir
-            real = store / "checkpoints" / rd.relative_to(REPO / "runs") if rd.is_relative_to(REPO / "runs") else \
+            real = store / "checkpoints" / rd.relative_to((REPO / "runs").resolve()) if rd.is_relative_to((REPO / "runs").resolve()) else \
                 store / "checkpoints" / rd.name
             real.mkdir(parents=True, exist_ok=True)
             ckdir.symlink_to(real)
