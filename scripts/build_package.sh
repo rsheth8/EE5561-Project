@@ -18,6 +18,7 @@ for d in runs/seed_* runs/abl_* runs/cap_* runs/dec15-*; do
   [ -e "$d" ] || continue
   rsync -aL --exclude=checkpoints --exclude=outputs --exclude='*.npy' --exclude='*.npz' "$d/" "$STAGE/$d/"
 done
+find "$STAGE" -type l -print -delete > "$OUT/removed_symlinks.txt"  # MSI-only links (data, caches, checkpoints)
 git rev-parse HEAD > "$STAGE/PACKAGE_COMMIT.txt"
 date -Iseconds >> "$STAGE/PACKAGE_COMMIT.txt"
 # no absolute personal paths in code (records/configs of past runs may still name where they ran)
