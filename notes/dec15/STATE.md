@@ -40,7 +40,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S10 scaffold results/dec15/safnet_comparison_scaffold.md: our-pipeline facts only; SAFNet column left for the students (plan: both read SAFNet Sec. 3 and write it)
 
 - [ ] S9b diagnostic figure panels (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
-- [ ] S5.6 C3 checks: flow direction / validity / source ordering / convert-then-warp order on real data (beyond tests/test_warp.py)
+- [x] S5.6 C3 checks PASS on all 5 val scenes x 2 frames (results/dec15/c12_audit/D_c3_checks.csv): warped err << unwarped and << negated flow; H ratio matches t ratio; invalid samples 0; warp/convert order changes C3 by ~3e-4 mu
 - [ ] (ask Zijian) S11 Challenge123: convention audit + smoke only if he wants it
 
 ## Log (newest last)
@@ -72,3 +72,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:08 package rebuilt at 2e222d4 (still needs Drive link).
 - 2026-12-16 14:25 Zijian asked why items remain: S9 figures and S5.6 were missed when I split the plan into TODOs (my error); added now.
 - 2026-12-16 14:35 case panels job 10198324 and C3 checks job 10198433 submitted (CPU).
+- 2026-12-16 14:32 C3 checks PASS; case panels v1 made, revising (diff map, titles).
