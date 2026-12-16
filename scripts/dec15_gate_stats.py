@@ -35,8 +35,54 @@ def stats(g: np.ndarray) -> dict:
             "frac_gt_0p9": float((g > 0.9).mean()), "q25": float(q[0]), "q50": float(q[1]), "q75": float(q[2])}
 
 
+def test_main(ev: Path):
+    """Same statistics on the test evaluation (runs/dec15-test-eval/<ts>), using its saved
+    gates and cues; m(L_2) from the raw test inputs. Test entries are correlated and were
+    inspected in November: descriptive only."""
+    from hdr.io import load_scene_raw
+    fz = json.loads((ev / "config.json").read_text())["freeze"]
+    root = Path(fz["test_inputs"]["root"])
+    gated = [n for n, r in fz["runs"].items() if r["variant"] in ("M2", "M3", "M3E", "M3F")]
+    rows, corr = [], []
+    for key in fz["test_inputs"]["entries"]:
+        sub = ev / "outputs" / key.replace("/", "_")
+        cz = np.load(sub / "cues.npz")
+        s = load_scene_raw(root / key)
+        m2 = (s["ldr_raw"][1].astype(np.float32) / 65535).max(-1)
+        bright, usable = m2 > 0.95, (m2 >= 0.1) & (m2 <= 0.9)
+        for name in gated:
+            z = np.load(sub / f"{name}_gates.npz")
+            for k, gk in ((0, "g1"), (1, "g3")):
+                g, v = z[gk], cz["v"][k] == 1
+                for region, msk in (("invalid", ~v), ("valid_bright_ref", v & bright), ("valid_usable_ref", v & usable),
+                                    ("valid_other", v & ~bright & ~usable), ("valid_all", v)):
+                    rows.append({"run": name, "variant": fz["runs"][name]["variant"], "entry": key, "frame": f"L{2 * k + 1}", "region": region, **stats(g[msk])})
+                gv = g[v]
+                for cue, arr in (("q_ref", cz["q_ref"]), ("q_w", cz["q_w"][k]), ("r", cz["r"][k])):
+                    a = arr[v]
+                    c = float(np.corrcoef(gv, a)[0, 1]) if gv.std() > 0 and a.std() > 0 else np.nan
+                    corr.append({"run": name, "variant": fz["runs"][name]["variant"], "entry": key, "frame": f"L{2 * k + 1}", "cue": cue, "pearson_r_valid": c})
+    df, cdf = pd.DataFrame(rows), pd.DataFrame(corr)
+    head = (f"# 15 test entries (inspected in November; correlated entries): descriptive only; gates/cues from "
+            f"{ev.relative_to(REPO.resolve()) if ev.is_relative_to(REPO.resolve()) else ev}; bright = m(L_2)>0.95, usable = 0.1..0.9 (proxies)\n")
+    for name, d in (("test_gate_stats_per_entry.csv", df), ("test_gate_cue_correlation.csv", cdf)):
+        with (OUT / name).open("w") as fh:
+            fh.write(head)
+            d.to_csv(fh, index=False)
+    pooled = df.groupby(["run", "variant", "frame", "region"]).apply(
+        lambda g: pd.Series({"n_pix": int(g.n_pix.sum()), "mean_g": float((g.mean_g * g.n_pix).sum() / g.n_pix.sum()) if g.n_pix.sum() else np.nan})).reset_index()
+    with (OUT / "test_gate_stats_pooled.csv").open("w") as fh:
+        fh.write(head)
+        pooled.to_csv(fh, index=False)
+    print(pooled[pooled.region.isin(["valid_bright_ref", "valid_usable_ref"])].pivot_table(index=["run", "frame"], columns="region", values="mean_g").round(3).to_string())
+    print(cdf.groupby(["variant", "cue"]).pearson_r_valid.mean().round(3).unstack().to_string())
+
+
 def main():
     ev = Path(sys.argv[1]).resolve()
+    OUT.mkdir(parents=True, exist_ok=True)
+    if (ev / "per_entry_metrics.csv").exists():
+        return test_main(ev)
     mj = json.loads((ev / "metrics.json").read_text())
     cfg = json.loads((ev / "config.json").read_text())
     var = {e["name"]: e["variant"] for e in cfg["resolved"]}
