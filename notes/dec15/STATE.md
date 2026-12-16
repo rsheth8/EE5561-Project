@@ -36,7 +36,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S8 val analysis: results/dec15/val/ (per_scene, per_run_mean, paired_M3_minus_M2, seed_summary, controls, paired_seeds.png, manifest.json) from runs/dec15-val-eval/20261216-125609 (eval == training val log, max diff 0). d_s = -0.043/-0.164/-0.045, mean -0.084, sample SD 0.069. Duplicate-group sensitivity is a TEST-set item, do with test eval.
 - [x] S8 test eval: freeze committed f86ba43 (results/dec15/test_freeze.json) BEFORE scoring; scripts/dec15_test_eval.py + scripts/dec15_test_tables.py; job 10189587 COMPLETE (225 rows) -> results/dec15/test/. d_s(test) = +0.089/+0.179/-0.095, mean +0.058, SD 0.140 (sign flips). Cross-check vs Nov: C0-C2, M0 identical (<1e-5 dB); flow-dependent C3/M1/M2/M3 differ up to 0.21 dB/entry (OpenCV 4.10 vs 5.1 DIS).
 - [~] S9 gate stats on VAL done: results/dec15/gates/ (all gated runs mostly favour the aligned path, mean g ~0.88-0.98 on valid pixels; corr(g, r) ~0.78 M3 / 0.85 M3F vs 0.05 M2; M3E corr(g, q_w) 0.57). Repeat on test outputs after 10189587.
-- [ ] S14 package: demo.py PASS: bit-identical to test-eval float (GPU), CPU run OK ~30 s (results/dec15/demo_check.json); TODO README.txt, weights manifest, ZIP build script, fresh-extract test
+- [x] S14 package: ZIP built by scripts/build_package.sh; fresh-extract acceptance test PASS (10194173, results/dec15/package_fresh_test.log): env from README, 11 weight hashes OK, pytest 25 pass/4 data-skips, demo M2/M3 PeopleTalking == reported (diff 0), regenerated test tables identical. REMAINING (Zijian): upload weights_for_drive to Google Drive, put link in README.txt section 5, test download from another account, rebuild ZIP.
 - [ ] S10 SAFNet fact sheet (section-cited facts only, no prose for the report)
 
 ## Log (newest last)
@@ -62,3 +62,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:38 c12 audit COMPLETE (10191655).
 - 2026-12-16 13:50 HDR_STORE now opt-in; package built (scripts/build_package.sh -> $HDR_STORE/package/HDR_finalproject_EE5561_F26.zip, 69 MB); fresh-extract test job 10193704 submitted.
 - 2026-12-16 13:47 pkg test 10193704 failed (uv index strategy); README fixed, package rebuilt, rerun 10194173.
+- 2026-12-16 13:58 package fresh-extract test PASS.

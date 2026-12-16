@@ -1,0 +1,27 @@
+== extract
+== env (README section 3)
+torch 2.7.1+cu126 cuda True opencv 5.1.0
+== weights (README section 5)
+M0_s5561.pt: OK
+M1_s5561.pt: OK
+M2_s5561.pt: OK
+M3_s5561.pt: OK
+M2_s5562.pt: OK
+M3_s5562.pt: OK
+M2_s5563.pt: OK
+M3_s5563.pt: OK
+M3E_s5561.pt: OK
+M3F_s5561.pt: OK
+M1C_s5561.pt: OK
+== tests
+.............ssss............                                            [100%]
+25 passed, 4 skipped in 54.61s
+== demo (README section 6)
+demo M2_s5561 PAPER/PeopleTalking: psnr_mu 43.422518 reported 43.422518 diff +0.00e+00 OK
+demo M3_s5561 PAPER/PeopleTalking: psnr_mu 43.518479 reported 43.518479 diff +0.00e+00 OK
+== regenerate test tables from bundled per-entry CSV
+summary.csv identical
+paired_M3_minus_M2.csv identical
+seed_summary.csv identical
+controls.csv identical
+PACKAGE_FRESH_TEST_DONE
