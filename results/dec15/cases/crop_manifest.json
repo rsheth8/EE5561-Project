@@ -1,0 +1,218 @@
+{
+  "source_eval_run": "/users/8/zha00175/ee5561-hdr/runs/dec15-test-eval/20261216-131050",
+  "display": "mu-law mu=5000 of clip(H,0,1); LDR inputs gamma-encoded as stored",
+  "error_scale": [
+    0,
+    0.15
+  ],
+  "models": [
+    "C0",
+    "C1",
+    "C3",
+    "M0",
+    "M1",
+    "M2_s5561",
+    "M3_s5561"
+  ],
+  "selection_is_post_hoc": true,
+  "cases": {
+    "people_talking": {
+      "entry": "PAPER/PeopleTalking",
+      "why_case": "continuity with the November report figure",
+      "crop_xywh": [
+        240,
+        220,
+        256,
+        256
+      ],
+      "crop_rule": "input-only crop from the prepared test manifest (fixed before predictions)",
+      "frame_shown_for_gates": "L3",
+      "crop_mu_mae": {
+        "C0": 0.007907323133542279,
+        "C1": 0.03231835807273952,
+        "C3": 0.00949786934755442,
+        "M0": 0.005969791441634839,
+        "M1": 0.005687384546336683,
+        "M2_s5561": 0.00591033142801161,
+        "M3_s5561": 0.005778613766230806
+      },
+      "entry_psnr_mu": {
+        "C0": 38.369124672269486,
+        "C1": 26.570028681693223,
+        "C3": 37.04494729101512,
+        "M0": 41.66730237668449,
+        "M1": 43.25588914153766,
+        "M2_s5561": 43.42251849773006,
+        "M3_s5561": 43.5184793632957
+      },
+      "mean_d_M3_minus_M2_3seeds": -0.12212056446549013,
+      "d_M1_minus_M0": 1.5885867648531686,
+      "crop_bright_ref_fraction": 0.0
+    },
+    "align_helps": {
+      "entry": "EXTRA/004",
+      "why_case": "largest M1-M0 PSNR-mu (+1.931 dB)",
+      "crop_xywh": [
+        160,
+        32,
+        256,
+        256
+      ],
+      "crop_rule": "input-only crop from the prepared test manifest (fixed before predictions)",
+      "frame_shown_for_gates": "L3",
+      "crop_mu_mae": {
+        "C0": 0.00267447978562492,
+        "C1": 0.0666666618059874,
+        "C3": 0.006544664400848512,
+        "M0": 0.002655951393968319,
+        "M1": 0.0021919478905884585,
+        "M2_s5561": 0.0022629591033648195,
+        "M3_s5561": 0.0022729871818682953
+      },
+      "entry_psnr_mu": {
+        "C0": 37.709579990834705,
+        "C1": 18.932871122403977,
+        "C3": 34.41609451197132,
+        "M0": 40.48768761079173,
+        "M1": 42.418253393530904,
+        "M2_s5561": 42.240451610237564,
+        "M3_s5561": 42.393969560087584
+      },
+      "mean_d_M3_minus_M2_3seeds": 0.07651752499773797,
+      "d_M1_minus_M0": 1.9305657827391727,
+      "crop_bright_ref_fraction": 0.04949951171875
+    },
+    "align_hurts": {
+      "entry": "PAPER/ManStanding",
+      "why_case": "most negative M1-M0 PSNR-mu (-1.771 dB)",
+      "crop_xywh": [
+        608,
+        480,
+        256,
+        256
+      ],
+      "crop_rule": "input-only crop from the prepared test manifest (fixed before predictions)",
+      "frame_shown_for_gates": "L3",
+      "crop_mu_mae": {
+        "C0": 0.00271355255475127,
+        "C1": 0.05039406705101766,
+        "C3": 0.009107176308294499,
+        "M0": 0.0024180026648457052,
+        "M1": 0.002777507790180561,
+        "M2_s5561": 0.002226461746600682,
+        "M3_s5561": 0.0020561251636621756
+      },
+      "entry_psnr_mu": {
+        "C0": 48.58902379869855,
+        "C1": 29.214925377015586,
+        "C3": 38.124211102231094,
+        "M0": 50.799788065191585,
+        "M1": 49.028310818125064,
+        "M2_s5561": 50.11332138310916,
+        "M3_s5561": 51.58806778609174
+      },
+      "mean_d_M3_minus_M2_3seeds": 1.3938910259182649,
+      "d_M1_minus_M0": -1.771477247066521,
+      "crop_bright_ref_fraction": 0.00634765625
+    },
+    "bright_reference": {
+      "entry": "EXTRA/009",
+      "why_case": "largest m(L_2)>0.95 fraction (0.462)",
+      "crop_xywh": [
+        960,
+        0,
+        256,
+        256
+      ],
+      "crop_rule": "input-only: 256x256 window (32-px grid) with largest m(L_2)>0.95 fraction (1.000)",
+      "frame_shown_for_gates": "L3",
+      "crop_mu_mae": {
+        "C0": 0.03958865434427071,
+        "C1": 0.011888948693432315,
+        "C3": 0.008292188922939864,
+        "M0": 0.00817837944170648,
+        "M1": 0.008082302892238897,
+        "M2_s5561": 0.008889189603570132,
+        "M3_s5561": 0.008102826963016587
+      },
+      "entry_psnr_mu": {
+        "C0": 26.792421467897853,
+        "C1": 26.17372709198441,
+        "C3": 32.2029886316095,
+        "M0": 41.803106034794595,
+        "M1": 40.38168222953612,
+        "M2_s5561": 40.5495857727599,
+        "M3_s5561": 40.97169675838369
+      },
+      "mean_d_M3_minus_M2_3seeds": 0.16422477239671687,
+      "d_M1_minus_M0": -1.4214238052584776,
+      "crop_bright_ref_fraction": 1.0
+    },
+    "m3_loses": {
+      "entry": "EXTRA/006",
+      "why_case": "most negative mean over 3 seeds of M3-M2 PSNR-mu (-0.414 dB)",
+      "crop_xywh": [
+        544,
+        0,
+        256,
+        256
+      ],
+      "crop_rule": "input-only crop from the prepared test manifest (fixed before predictions)",
+      "frame_shown_for_gates": "L3",
+      "crop_mu_mae": {
+        "C0": 0.004848264603460369,
+        "C1": 0.08150315009918864,
+        "C3": 0.009171075046801603,
+        "M0": 0.005271790031364838,
+        "M1": 0.005397712981178215,
+        "M2_s5561": 0.0055234454662969855,
+        "M3_s5561": 0.005298305734614617
+      },
+      "entry_psnr_mu": {
+        "C0": 37.56551965933642,
+        "C1": 18.991844048658947,
+        "C3": 34.81775726462837,
+        "M0": 38.56587705562768,
+        "M1": 40.309561160742795,
+        "M2_s5561": 40.7918374678203,
+        "M3_s5561": 40.122991163414
+      },
+      "mean_d_M3_minus_M2_3seeds": -0.41367564663736306,
+      "d_M1_minus_M0": 1.7436841051151148,
+      "crop_bright_ref_fraction": 0.1244659423828125
+    },
+    "m3_wins": {
+      "entry": "PAPER/ManStanding",
+      "why_case": "most positive mean over 3 seeds of M3-M2 PSNR-mu (+1.394 dB)",
+      "crop_xywh": [
+        608,
+        480,
+        256,
+        256
+      ],
+      "crop_rule": "input-only crop from the prepared test manifest (fixed before predictions)",
+      "frame_shown_for_gates": "L3",
+      "crop_mu_mae": {
+        "C0": 0.00271355255475127,
+        "C1": 0.05039406705101766,
+        "C3": 0.009107176308294499,
+        "M0": 0.0024180026648457052,
+        "M1": 0.002777507790180561,
+        "M2_s5561": 0.002226461746600682,
+        "M3_s5561": 0.0020561251636621756
+      },
+      "entry_psnr_mu": {
+        "C0": 48.58902379869855,
+        "C1": 29.214925377015586,
+        "C3": 38.124211102231094,
+        "M0": 50.799788065191585,
+        "M1": 49.028310818125064,
+        "M2_s5561": 50.11332138310916,
+        "M3_s5561": 51.58806778609174
+      },
+      "mean_d_M3_minus_M2_3seeds": 1.3938910259182649,
+      "d_M1_minus_M0": -1.771477247066521,
+      "crop_bright_ref_fraction": 0.00634765625
+    }
+  }
+}

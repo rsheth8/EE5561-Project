@@ -39,7 +39,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S14 package: ZIP built by scripts/build_package.sh; fresh-extract acceptance test PASS (10194173, results/dec15/package_fresh_test.log): env from README, 11 weight hashes OK, pytest 25 pass/4 data-skips, demo M2/M3 PeopleTalking == reported (diff 0), regenerated test tables identical. REMAINING (Zijian): upload weights_for_drive to Google Drive, put link in README.txt section 5, test download from another account, rebuild ZIP.
 - [x] S10 scaffold results/dec15/safnet_comparison_scaffold.md: our-pipeline facts only; SAFNet column left for the students (plan: both read SAFNet Sec. 3 and write it)
 
-- [ ] S9b diagnostic figure panels (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
+- [x] S9b diagnostic figure panels DONE results/dec15/cases/ (6 cases + crop_manifest.json; ManStanding is both align_hurts and m3_wins; in EXTRA/006 the input-only crop favours M3 slightly although the entry loses -0.41 dB). Was: (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
 - [x] S5.6 C3 checks PASS on all 5 val scenes x 2 frames (results/dec15/c12_audit/D_c3_checks.csv): warped err << unwarped and << negated flow; H ratio matches t ratio; invalid samples 0; warp/convert order changes C3 by ~3e-4 mu
 - [ ] (ask Zijian) S11 Challenge123: convention audit + smoke only if he wants it
 
@@ -73,3 +73,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:25 Zijian asked why items remain: S9 figures and S5.6 were missed when I split the plan into TODOs (my error); added now.
 - 2026-12-16 14:35 case panels job 10198324 and C3 checks job 10198433 submitted (CPU).
 - 2026-12-16 14:32 C3 checks PASS; case panels v1 made, revising (diff map, titles).
+- 2026-12-16 14:34 case panels final (10199171).

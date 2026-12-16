@@ -1,0 +1,3 @@
+Test entry PAPER/PeopleTalking; case 'people_talking' chosen post-hoc because continuity with the November report figure. Crop x=240, y=220, 256x256: input-only crop from the prepared test manifest (fixed before predictions).
+Rows: inputs/target/C0/C1; C3, M0, M1, M2 (seed 5561), M3 (seed 5561), cues r and q^w of L3; mu-error maps (shared 0..0.15), M3-minus-M2 error difference (diverging, +-0.02; blue = M3 lower error), and gates g3 of M2/M3. Titles give crop mu-MAE and whole-entry PSNR-mu.
+Display: mu-law (mu=5000) of clip(H,0,1), identical for all HDR panels. Cues are estimated (DIS flow), not motion ground truth. Source: /users/8/zha00175/ee5561-hdr/runs/dec15-test-eval/20261216-131050. Prepared by the coding assistant for Rahil's review.
