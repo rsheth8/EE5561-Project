@@ -71,3 +71,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:06 test gate stats done; SAFNet scaffold written. All agent TODOs done; remaining items need Zijian/Rahil.
 - 2026-12-16 14:08 package rebuilt at 2e222d4 (still needs Drive link).
 - 2026-12-16 14:25 Zijian asked why items remain: S9 figures and S5.6 were missed when I split the plan into TODOs (my error); added now.
+- 2026-12-16 14:35 case panels job 10198324 and C3 checks job 10198433 submitted (CPU).
