@@ -61,3 +61,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:35 weights_for_drive ready: /projects/standard/ee5561/shared/zha00175_hdr/weights_for_drive (11 files, 206 MB, SHA256SUMS OK); ZIJIAN must upload to Google Drive and put the link in README.txt.
 - 2026-12-16 13:38 c12 audit COMPLETE (10191655).
 - 2026-12-16 13:50 HDR_STORE now opt-in; package built (scripts/build_package.sh -> $HDR_STORE/package/HDR_finalproject_EE5561_F26.zip, 69 MB); fresh-extract test job 10193704 submitted.
+- 2026-12-16 13:47 pkg test 10193704 failed (uv index strategy); README fixed, package rebuilt, rerun 10194173.
