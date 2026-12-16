@@ -36,6 +36,17 @@ from .train import needs_flow, predict_full
 REPO = Path(__file__).resolve().parent.parent
 
 
+def _rel(p) -> str:
+    """Path relative to the repo, also when runs/ is a symlink (code snapshots)."""
+    p = Path(p).resolve()
+    for base, prefix in ((REPO.resolve(), ""), ((REPO / "runs").resolve(), "runs/")):
+        try:
+            return prefix + str(p.relative_to(base))
+        except ValueError:
+            pass
+    return str(p)
+
+
 def resolve_run(entry: dict) -> Path:
     rd = entry.get("run_dir", "latest")
     if rd == "latest":
@@ -104,7 +115,7 @@ def main():
                 cmp_rows.append({"name": e["name"], "scene": sid, "step": st,
                                  **{f"d_{k}": m[k] - float(logged.loc[sid, k]) for k in METRIC_KEYS}})
             print(e["name"], st, sid, {k: round(v, 4) for k, v in m.items()}, flush=True)
-        sel[e["name"]] = {"run_dir": str(Path(rd).relative_to(REPO)), "step": st, "max_step": e.get("max_step"),
+        sel[e["name"]] = {"run_dir": _rel(rd), "step": st, "max_step": e.get("max_step"),
                           "output_sha256": hashes}
     df = pd.DataFrame(rows)
     mean = df.groupby(["name", "variant", "step"])[METRIC_KEYS].mean().reset_index()
