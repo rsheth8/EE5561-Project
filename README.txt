@@ -96,7 +96,7 @@ to its config, run directory, selected step and checkpoint SHA-256.
         --scene raw/Test/PAPER/PeopleTalking --out demo_out
   Writes demo_out/PeopleTalking_M3.{hdr,npy,png,json}. The .json holds timing, the checkpoint
   hash and (because the folder has HDRImg.hdr) PSNR/SSIM. Time on an A100: about
-  <<ALIGN_S>> s alignment + under 3 s network; on CPU about a minute.
+  2 s alignment + under 3 s network; on CPU about a minute.
   Display PNGs use round(255 * mu_law(clip(H,0,1))), mu = 5000; never compute metrics from PNGs.
 
 
