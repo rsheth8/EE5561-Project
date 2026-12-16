@@ -1,0 +1,1 @@
+Validation (5 scenes, full image, mu=5000), M2 vs M3 per training seed; each point is one trained run's dataset mean. Right: paired difference d_s with its mean and sample SD (n-1). Few seeds: show all points, no significance claim. Checkpoints: best val PSNR-mu within 50000 updates. Source: runs/dec15-val-eval/20261216-125609; tables in results/dec15/val/.

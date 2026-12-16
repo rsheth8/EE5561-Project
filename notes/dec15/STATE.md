@@ -33,7 +33,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S7 M3E/M3F implemented (hdr/gate.py cue_mode), tests/test_cue_modes.py 12/12, smoke OK (results/dec15/smoke.json); trained 10106471/10106472, finished Dec 16 ~01:00
 - [x] S6 M1C proposal (hdr/capacity.py, 1,669,639 params = M2 +0.077%), tests/test_capacity.py, smoke OK; trained 10106473, finished Dec 16 01:08. NEEDS TEAM AGREEMENT on design.
 - [ ] S5 C1/C2 audit tooling (synthetic radiometry, pixel trace, per-region counts) -> results/dec15/c12_audit/
-- [ ] S8 analysis scripts: per-seed tables, paired d_s, mean +/- sample SD, plot; duplicate-group sensitivity
+- [x] S8 val analysis: results/dec15/val/ (per_scene, per_run_mean, paired_M3_minus_M2, seed_summary, controls, paired_seeds.png, manifest.json) from runs/dec15-val-eval/20261216-125609 (eval == training val log, max diff 0). d_s = -0.043/-0.164/-0.045, mean -0.084, sample SD 0.069. Duplicate-group sensitivity is a TEST-set item, do with test eval.
 - [ ] S8 test evaluation of new runs: new protocol file (separate from frozen), fresh out dir, after run list frozen
 - [ ] S9 gate statistics on valid pixels (mean g, near-0/1 fractions, bright vs usable reference)
 - [ ] S14 package: README.txt, demo.py (standalone inference from a weight file), manifests, portable paths, fresh-extract test
@@ -48,3 +48,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - GAP: the 5-minute session cron did NOT fire between 2026-12-15 17:50 and 2026-12-16 12:51 (it only runs while the Claude session is open and idle). No checks or follow-up happened in that window. From now on follow-up work is chained as Slurm dependency jobs so it does not rely on the session.
 - 2026-12-16 13:00 fixed evaluate.py path bug; submitted 10188715 (repro M2/M3 + val eval of all 11 runs).
 - 2026-12-16 12:57 repro M2/M3 PASS (bit-identical); val eval of 11 runs running in 10188715; wrote scripts/dec15_val_tables.py.
+- 2026-12-16 13:03 val eval of 11 runs COMPLETED (10188715); val tables written. Next: test protocol for new runs.

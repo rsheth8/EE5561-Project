@@ -1,0 +1,8 @@
+# 5 validation scenes (025, 045, 051, 056, 062), full image, no border excluded, mu = 5000; checkpoint = best mean val PSNR-mu among eval steps <= 50000; single evaluation environment (torch 2.7.1+cu126, OpenCV 5.1.0, A100, cuDNN deterministic); source run runs/dec15-val-eval/20261216-125609; single seed 5561; same budget and selection rule
+comparison,meaning,seed,d_psnr_l,d_psnr_mu,d_ssim_l,d_ssim_mu,status
+M3E - M2,exposure cues only vs constant cues,5561,-0.2377741361223329,0.05822652363573155,4.7213297078019245e-05,1.9769759755150496e-05,"exploratory, one seed"
+M3F - M2,flow-related cues only vs constant cues,5561,-0.7972717507413947,-0.3929104034418174,-8.131843448722087e-05,-2.3055563761920084e-05,"exploratory, one seed"
+M3E - M3,exposure only vs all cues,5561,0.2476957695047659,0.10140653434100244,6.69366985402986e-05,1.1313979993210488e-05,"exploratory, one seed"
+M3F - M3,flow-related only vs all cues,5561,-0.3118018451142959,-0.3497303927365465,-6.159503302494151e-05,-3.151134352386009e-05,"exploratory, one seed"
+M1C - M1,capacity-matched adapter vs aligned baseline,5561,0.11535740363280667,0.3420268186277937,-0.00016363241679295815,3.3290654514628315e-05,"exploratory, one seed"
+M2 - M1C,dual path + gate vs capacity-matched aligned,5561,0.34852059482118136,0.5713508414994592,0.00020237593527383524,0.00025020756378091313,"exploratory, one seed"

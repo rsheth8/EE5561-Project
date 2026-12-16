@@ -1,0 +1,138 @@
+{
+  "source_eval_run": "runs/dec15-val-eval/20261216-125609",
+  "selection_rule": "best mean val PSNR-mu among eval steps <= 50000",
+  "runs": {
+    "M0": {
+      "variant": "M0",
+      "exp": "pilot_M0",
+      "run_dir": "runs/pilot_M0/20261123-150849",
+      "config_file": "configs/pilot_M0.json",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M0/20261123-150849/step_050000.pt",
+      "checkpoint_sha256": "7d67b9a8d04dd358e080b8eb1969bc6e2b6281ff0c004514a14a4fcc772fd97d",
+      "train_git": "40e3ee58446e84c68925189b43dfda17383dd0de",
+      "slurm_job": "7913724"
+    },
+    "M1": {
+      "variant": "M1",
+      "exp": "pilot_M1",
+      "run_dir": "runs/pilot_M1/20261123-152837",
+      "config_file": "configs/pilot_M1.json",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M1/20261123-152837/step_050000.pt",
+      "checkpoint_sha256": "9854108121411b5006a445553cbb0b274e5fb1670ac0638c5f41091464ea6e31",
+      "train_git": "f4318ae3f95f0336c7d01b5d74375b4cd2905fae",
+      "slurm_job": "7914251"
+    },
+    "M2_s5561": {
+      "variant": "M2",
+      "exp": "pilot_M2",
+      "run_dir": "runs/pilot_M2/20261123-152844",
+      "config_file": "configs/pilot_M2.json",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M2/20261123-152844/step_050000.pt",
+      "checkpoint_sha256": "0ffedf95657542d64bd18ba5aa15801abba38c3b9042810f4d8e05597312c537",
+      "train_git": "f4318ae3f95f0336c7d01b5d74375b4cd2905fae",
+      "slurm_job": "7914252"
+    },
+    "M3_s5561": {
+      "variant": "M3",
+      "exp": "pilot_M3",
+      "run_dir": "runs/pilot_M3/20261123-153159",
+      "config_file": "configs/pilot_M3.json",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M3/20261123-153159/step_050000.pt",
+      "checkpoint_sha256": "851763d23aaf0beb81666956e12636efe41c43aa627e27672fa0c85970c88564",
+      "train_git": "a037d146913d9725d12eb019b63dd5d0d58ae8d3",
+      "slurm_job": "7914253"
+    },
+    "M2_s5562": {
+      "variant": "M2",
+      "exp": "seed_M2_s5562",
+      "run_dir": "/projects/standard/ee5561/shared/zha00175_hdr/code_snapshots/87e3935bcb18/runs/seed_M2_s5562/20261215-170715",
+      "config_file": "configs/dec15/seed_M2_s5562.json",
+      "seed": 5562,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M2_s5562/20261215-170715/step_048000.pt",
+      "checkpoint_sha256": "a291cf20ccdacdf655f14e142353ea346a34fe6ac3764e0a1ca617f8059534e9",
+      "train_git": "87e3935bcb18aa628fc4f1a81f0c1956cf4b7545",
+      "slurm_job": "10092055"
+    },
+    "M3_s5562": {
+      "variant": "M3",
+      "exp": "seed_M3_s5562",
+      "run_dir": "/projects/standard/ee5561/shared/zha00175_hdr/code_snapshots/87e3935bcb18/runs/seed_M3_s5562/20261215-171325",
+      "config_file": "configs/dec15/seed_M3_s5562.json",
+      "seed": 5562,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M3_s5562/20261215-171325/step_050000.pt",
+      "checkpoint_sha256": "3e0a885b5110f4040d19d2a7c1fe8a45f6a637d58ba04296b68cefea36df6bb2",
+      "train_git": "87e3935bcb18aa628fc4f1a81f0c1956cf4b7545",
+      "slurm_job": "10092057"
+    },
+    "M2_s5563": {
+      "variant": "M2",
+      "exp": "seed_M2_s5563",
+      "run_dir": "/projects/standard/ee5561/shared/zha00175_hdr/code_snapshots/87e3935bcb18/runs/seed_M2_s5563/20261215-170755",
+      "config_file": "configs/dec15/seed_M2_s5563.json",
+      "seed": 5563,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M2_s5563/20261215-170755/step_048000.pt",
+      "checkpoint_sha256": "50b6bbe95adf4d3eaf1bcf262da5f5187fd5110c3b9e997797e665d28cc071b2",
+      "train_git": "87e3935bcb18aa628fc4f1a81f0c1956cf4b7545",
+      "slurm_job": "10092056"
+    },
+    "M3_s5563": {
+      "variant": "M3",
+      "exp": "seed_M3_s5563",
+      "run_dir": "/projects/standard/ee5561/shared/zha00175_hdr/code_snapshots/87e3935bcb18/runs/seed_M3_s5563/20261215-171335",
+      "config_file": "configs/dec15/seed_M3_s5563.json",
+      "seed": 5563,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M3_s5563/20261215-171335/step_048000.pt",
+      "checkpoint_sha256": "1f8381794b24029e24d3da3fe3dd0d9aa2fb63965003f19641d2f285b4294f5a",
+      "train_git": "87e3935bcb18aa628fc4f1a81f0c1956cf4b7545",
+      "slurm_job": "10092058"
+    },
+    "M3E_s5561": {
+      "variant": "M3E",
+      "exp": "abl_M3E_s5561",
+      "run_dir": "runs/abl_M3E_s5561/20261215-175116",
+      "config_file": "configs/dec15/abl_M3E_s5561.json",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/abl_M3E_s5561/20261215-175116/step_050000.pt",
+      "checkpoint_sha256": "306c2688a1f0c26d4ca19060bc03c044db0189995edccc8fb1df44f44e51e1bd",
+      "train_git": "3050238a55b219ecd3bc7c52411df7cea3a9c50d",
+      "slurm_job": "10106471"
+    },
+    "M3F_s5561": {
+      "variant": "M3F",
+      "exp": "abl_M3F_s5561",
+      "run_dir": "runs/abl_M3F_s5561/20261215-175543",
+      "config_file": "configs/dec15/abl_M3F_s5561.json",
+      "seed": 5561,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/abl_M3F_s5561/20261215-175543/step_048000.pt",
+      "checkpoint_sha256": "5514a0e76fbd635f2c5158914ca571f5690d0e011290c7c1fa998ae8bef27a7a",
+      "train_git": "3050238a55b219ecd3bc7c52411df7cea3a9c50d",
+      "slurm_job": "10106472"
+    },
+    "M1C_s5561": {
+      "variant": "M1C",
+      "exp": "cap_M1C_s5561",
+      "run_dir": "runs/cap_M1C_s5561/20261215-180538",
+      "config_file": "configs/dec15/cap_M1C_s5561.json",
+      "seed": 5561,
+      "selected_step": 46000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/cap_M1C_s5561/20261215-180538/step_046000.pt",
+      "checkpoint_sha256": "fdd49659933bfa42ed566b33b68bce8e7125743a897a759334a9d3722158e25e",
+      "train_git": "3050238a55b219ecd3bc7c52411df7cea3a9c50d",
+      "slurm_job": "10106473"
+    }
+  }
+}
