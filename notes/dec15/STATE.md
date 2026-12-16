@@ -32,7 +32,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S3.5 reproduce M2 + M3 on val: PASS, all 10 outputs bit-identical to Nov 23, metric diffs 0 (results/dec15/repro_M2M3_vs_nov23.json; first try 10105554 failed on a path bug, fixed)
 - [x] S7 M3E/M3F implemented (hdr/gate.py cue_mode), tests/test_cue_modes.py 12/12, smoke OK (results/dec15/smoke.json); trained 10106471/10106472, finished Dec 16 ~01:00
 - [x] S6 M1C proposal (hdr/capacity.py, 1,669,639 params = M2 +0.077%), tests/test_capacity.py, smoke OK; trained 10106473, finished Dec 16 01:08. NEEDS TEAM AGREEMENT on design.
-- [ ] S5 C1/C2 audit tooling (synthetic radiometry, pixel trace, per-region counts) -> results/dec15/c12_audit/
+- [x] S5 C1/C2 audit EVIDENCE in results/dec15/c12_audit/ (for Rahil to review and state the finding): synthetic round trip max rel err 1.7e-4; moved patch C1 35% -> C2 1.8e-4; invalid strip ignored; 6 pixel traces match merge(). Val: C2 fixes 'disagree' region (0.054 -> 0.0048 mu-err) but dark-reference (m<0.1) and mixed regions keep C1-level error (0.086 vs C0 0.009) because rejection only acts where the reference channel is in [0.1,0.9]. No code bug found by these checks.
 - [x] S8 val analysis: results/dec15/val/ (per_scene, per_run_mean, paired_M3_minus_M2, seed_summary, controls, paired_seeds.png, manifest.json) from runs/dec15-val-eval/20261216-125609 (eval == training val log, max diff 0). d_s = -0.043/-0.164/-0.045, mean -0.084, sample SD 0.069. Duplicate-group sensitivity is a TEST-set item, do with test eval.
 - [x] S8 test eval: freeze committed f86ba43 (results/dec15/test_freeze.json) BEFORE scoring; scripts/dec15_test_eval.py + scripts/dec15_test_tables.py; job 10189587 COMPLETE (225 rows) -> results/dec15/test/. d_s(test) = +0.089/+0.179/-0.095, mean +0.058, SD 0.140 (sign flips). Cross-check vs Nov: C0-C2, M0 identical (<1e-5 dB); flow-dependent C3/M1/M2/M3 differ up to 0.21 dB/entry (OpenCV 4.10 vs 5.1 DIS).
 - [~] S9 gate stats on VAL done: results/dec15/gates/ (all gated runs mostly favour the aligned path, mean g ~0.88-0.98 on valid pixels; corr(g, r) ~0.78 M3 / 0.85 M3F vs 0.05 M2; M3E corr(g, q_w) 0.57). Repeat on test outputs after 10189587.
@@ -59,3 +59,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:30 demo check PASS (10191220); C1/C2 audit script written, running on CPU node.
 - 2026-12-16 13:31 c12 audit 10191269 failed (mask shape); fixed, resubmitted.
 - 2026-12-16 13:35 weights_for_drive ready: /projects/standard/ee5561/shared/zha00175_hdr/weights_for_drive (11 files, 206 MB, SHA256SUMS OK); ZIJIAN must upload to Google Drive and put the link in README.txt.
+- 2026-12-16 13:38 c12 audit COMPLETE (10191655).
