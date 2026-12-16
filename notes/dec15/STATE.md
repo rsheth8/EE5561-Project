@@ -52,3 +52,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:15 test freeze committed (f86ba43); test eval job 10189587 pending; tables script written.
 - 2026-12-16 13:10 gate stats on val written (scripts/dec15_gate_stats.py); test job 10189587 est. start 14:19.
 - 2026-12-16 13:13 test eval 10189587 running; demo.py drafted.
+- 2026-12-16 13:18 README.txt drafted (placeholders: Drive link [Zijian], ALIGN_S [from test timing]); test eval 8/15.
