@@ -8,7 +8,7 @@ echo "== extract"; unzip -q "$ZIP"; cd HDR_finalproject_EE5561_F26
 echo "== env (README section 3)"
 UV=$(command -v uv || echo ~/.local/bin/uv)
 $UV venv -q --python 3.11 .venv
-$UV pip install -q --python .venv/bin/python -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+$UV pip install -q --python .venv/bin/python -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match
 .venv/bin/python -c "import torch,cv2;print('torch',torch.__version__,'cuda',torch.cuda.is_available(),'opencv',cv2.__version__)"
 echo "== weights (README section 5)"
 mkdir -p weights; cp "$WEIGHTS"/*.pt weights/; (cd weights && sha256sum -c SHA256SUMS)

@@ -46,10 +46,11 @@ to its config, run directory, selected step and checkpoint SHA-256.
 
     uv venv --python 3.11 .venv
     uv pip install --python .venv/bin/python -r requirements.txt \
-        --extra-index-url https://download.pytorch.org/whl/cu126
+        --extra-index-url https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match
 
   requirements.txt pins torch==2.7.1+cu126 and the NVIDIA runtime wheels; the extra index is
-  where pip finds that CUDA build. On a machine without CUDA 12.6, install torch 2.7.1 for your
+  where that CUDA build is published, and --index-strategy unsafe-best-match lets uv take every
+  other package from PyPI (without it uv stops at the PyTorch index and fails on "packaging"). On a machine without CUDA 12.6, install torch 2.7.1 for your
   platform from https://pytorch.org/get-started/previous-versions/ first, then the remaining
   packages; numbers can then differ slightly from ours (different kernels).
   Commands below use .venv/bin/python; "uv run" works as well.
