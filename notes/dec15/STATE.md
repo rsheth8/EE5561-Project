@@ -63,3 +63,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:50 HDR_STORE now opt-in; package built (scripts/build_package.sh -> $HDR_STORE/package/HDR_finalproject_EE5561_F26.zip, 69 MB); fresh-extract test job 10193704 submitted.
 - 2026-12-16 13:47 pkg test 10193704 failed (uv index strategy); README fixed, package rebuilt, rerun 10194173.
 - 2026-12-16 13:58 package fresh-extract test PASS.
+- 2026-12-16 14:02 test-set gate stats job 10195904 submitted.
