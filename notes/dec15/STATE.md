@@ -65,3 +65,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:58 package fresh-extract test PASS.
 - 2026-12-16 14:02 test-set gate stats job 10195904 submitted.
 - 2026-12-16 14:06 test gate stats done; SAFNet scaffold written. All agent TODOs done; remaining items need Zijian/Rahil.
+- 2026-12-16 14:08 package rebuilt at 2e222d4 (still needs Drive link).
