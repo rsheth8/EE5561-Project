@@ -1,0 +1,113 @@
+{
+  "split": "configs/split.json",
+  "scenes": "val",
+  "entries": [
+    {
+      "name": "M0",
+      "variant": "M0",
+      "exp": "pilot_M0",
+      "run_dir": "runs/pilot_M0/20261123-150849",
+      "max_step": 50000
+    },
+    {
+      "name": "M1",
+      "variant": "M1",
+      "exp": "pilot_M1",
+      "run_dir": "runs/pilot_M1/20261123-152837",
+      "max_step": 50000
+    },
+    {
+      "name": "M2_s5561",
+      "variant": "M2",
+      "exp": "pilot_M2",
+      "run_dir": "runs/pilot_M2/20261123-152844",
+      "max_step": 50000
+    },
+    {
+      "name": "M3_s5561",
+      "variant": "M3",
+      "exp": "pilot_M3",
+      "run_dir": "runs/pilot_M3/20261123-153159",
+      "max_step": 50000
+    },
+    {
+      "name": "M2_s5562",
+      "variant": "M2",
+      "exp": "seed_M2_s5562",
+      "run_dir": "runs/seed_M2_s5562/20261215-170715",
+      "max_step": 50000
+    },
+    {
+      "name": "M3_s5562",
+      "variant": "M3",
+      "exp": "seed_M3_s5562",
+      "run_dir": "runs/seed_M3_s5562/20261215-171325",
+      "max_step": 50000
+    },
+    {
+      "name": "M2_s5563",
+      "variant": "M2",
+      "exp": "seed_M2_s5563",
+      "run_dir": "runs/seed_M2_s5563/20261215-170755",
+      "max_step": 50000
+    },
+    {
+      "name": "M3_s5563",
+      "variant": "M3",
+      "exp": "seed_M3_s5563",
+      "run_dir": "runs/seed_M3_s5563/20261215-171335",
+      "max_step": 50000
+    },
+    {
+      "name": "M3E_s5561",
+      "variant": "M3E",
+      "exp": "abl_M3E_s5561",
+      "run_dir": "runs/abl_M3E_s5561/20261215-175116",
+      "max_step": 50000
+    },
+    {
+      "name": "M3F_s5561",
+      "variant": "M3F",
+      "exp": "abl_M3F_s5561",
+      "run_dir": "runs/abl_M3F_s5561/20261215-175543",
+      "max_step": 50000
+    },
+    {
+      "name": "M1C_s5561",
+      "variant": "M1C",
+      "exp": "cap_M1C_s5561",
+      "run_dir": "runs/cap_M1C_s5561/20261215-180538",
+      "max_step": 50000
+    },
+    {
+      "name": "M1_s5562",
+      "variant": "M1",
+      "exp": "seed_M1_s5562",
+      "run_dir": "latest",
+      "max_step": 50000
+    },
+    {
+      "name": "M1_s5563",
+      "variant": "M1",
+      "exp": "seed_M1_s5563",
+      "run_dir": "latest",
+      "max_step": 50000
+    },
+    {
+      "name": "M1C_s5562",
+      "variant": "M1C",
+      "exp": "seed_M1C_s5562",
+      "run_dir": "latest",
+      "max_step": 50000
+    },
+    {
+      "name": "M1C_s5563",
+      "variant": "M1C",
+      "exp": "seed_M1C_s5563",
+      "run_dir": "latest",
+      "max_step": 50000
+    }
+  ],
+  "save_outputs": true,
+  "dec15_note": "v2: v1 entries + M1/M1C seeds 5562/5563; same selection rule."
+}
