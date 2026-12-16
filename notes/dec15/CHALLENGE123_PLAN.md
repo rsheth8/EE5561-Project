@@ -1,4 +1,6 @@
-# Challenge123 frozen external evaluation: plan (not started; needs a go from Zijian/Rahil)
+# Challenge123 frozen external evaluation: plan
+
+**DECISION 2026-12-16 15:00 CST (Zijian): GO. Open questions 1-3 answered "as recommended": evaluate with citation despite no licence on the dataset card; evaluate even if exposure steps differ (label out of distribution, only t_1 = 1 normalisation); fixed-rule overlapping tiles if images exceed GPU memory, no downscaling.** Rahil should still confirm ownership (his proposed follow-up in the Nov 24 handoff).
 
 Plan step 11 of the Dec 15 plan (optional, lowest priority). The Nov 24 handoff lists the
 Challenge123 convention audit as Rahil's proposed follow-up; if he is not doing it, agree who does.

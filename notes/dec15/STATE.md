@@ -41,7 +41,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 
 - [x] S9b diagnostic figure panels DONE results/dec15/cases/ (6 cases + crop_manifest.json; ManStanding is both align_hurts and m3_wins; in EXTRA/006 the input-only crop favours M3 slightly although the entry loses -0.41 dB). Was: (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
 - [x] S5.6 C3 checks PASS on all 5 val scenes x 2 frames (results/dec15/c12_audit/D_c3_checks.csv): warped err << unwarped and << negated flow; H ratio matches t ratio; invalid samples 0; warp/convert order changes C3 by ~3e-4 mu
-- [ ] (WAITING FOR GO) S11 Challenge123: plan in notes/dec15/CHALLENGE123_PLAN.md; do not start without Zijian's go; cut-off Dec 17 12:00
+- [ ] S11 Challenge123 GO (Zijian 15:00 Dec 16, all 3 questions as recommended). Phases in notes/dec15/CHALLENGE123_PLAN.md; data in $HDR_STORE/challenge123/ (own dir, untrusted); gate after audit; cut-off Dec 17 12:00
 
 - [ ] S6b M1/M1C seeds 5562/5563 (Zijian Dec 16: run experiments first, mark for Rahil): jobs 10201801-04; post job 10201805 (val eval 15 runs -> freeze v2 -> test eval); then extend tables (paired M1C-M1, M2-M1C per seed)
 - [x] FOR RAHIL: notes/dec15/FOR_RAHIL_REVIEW.md (M1C design NEEDS AGREEMENT, C1/C2 finding his, case panels, results to check, contributions); banner in README.md
@@ -80,3 +80,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:55 submitted M1/M1C seeds 5562/5563 + chained post job; wrote FOR_RAHIL_REVIEW.md.
 - 2026-12-16 15:05 Challenge123 plan written (not started).
 - 2026-12-16 15:00 M1/M1C seed jobs running; table scripts extended with paired_all.csv (M3-M2, M1C-M1, M2-M1C, M2-M1 per seed); existing tables unchanged.
+- 2026-12-16 15:00 Zijian: GO on Challenge123.
