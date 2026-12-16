@@ -57,3 +57,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:28 demo check job 10191045 submitted (demo.py vs test-eval float, + CPU run).
 - 2026-12-16 13:26 demo check 10191045 failed (script cd'd to snapshot of a later HEAD); fixed, resubmitted.
 - 2026-12-16 13:30 demo check PASS (10191220); C1/C2 audit script written, running on CPU node.
+- 2026-12-16 13:31 c12 audit 10191269 failed (mask shape); fixed, resubmitted.
