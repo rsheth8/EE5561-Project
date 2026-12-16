@@ -28,10 +28,10 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 /projects/.../zha00175_hdr/checkpoints/seed_*/<ts>/ as usual.
 
 ## TODO (in priority order; mark [x] when done, with evidence path)
-- [ ] S3 inventory: hash checkpoints vs tools/frozen-test/test_protocol_frozen.json; record envs; run ledger
-- [ ] S3.5 reproduce one M2 + one M3 val scene from selected checkpoints (GPU job, fresh dir)
-- [ ] S7 cue-ablation modes (exposure-only, flow-only) with hard validity preserved: code + tests + smoke; submit 2 jobs (seed 5561)
-- [ ] S6 M1-capacity control (proposal): residual adapter to ~1,668,357 params, gradient check; submit 1 job (seed 5561)
+- [x] S3 inventory: all 4 frozen checkpoints match test_protocol_frozen.json in MSI store and release/ (results/dec15/inventory.json); env == requirements.txt
+- [ ] S3.5 reproduce M2 + M3 on val: first try 10105554 FAILED (evaluate.py path bug under snapshots, fixed in next commit); rerun inside job 10188715
+- [x] S7 M3E/M3F implemented (hdr/gate.py cue_mode), tests/test_cue_modes.py 12/12, smoke OK (results/dec15/smoke.json); trained 10106471/10106472, finished Dec 16 ~01:00
+- [x] S6 M1C proposal (hdr/capacity.py, 1,669,639 params = M2 +0.077%), tests/test_capacity.py, smoke OK; trained 10106473, finished Dec 16 01:08. NEEDS TEAM AGREEMENT on design.
 - [ ] S5 C1/C2 audit tooling (synthetic radiometry, pixel trace, per-region counts) -> results/dec15/c12_audit/
 - [ ] S8 analysis scripts: per-seed tables, paired d_s, mean +/- sample SD, plot; duplicate-group sensitivity
 - [ ] S8 test evaluation of new runs: new protocol file (separate from frozen), fresh out dir, after run list frozen
@@ -43,3 +43,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-15 14:58 submitted 4 paired-seed jobs.
 - 2026-12-15 17:13 all 4 running; M2 s5562 step 2000 val PSNR-mu 35.454 (orig seed 5561: 35.359).
 - 2026-12-15 17:35 fixed snapshot launcher runs/ link; linked the 4 run dirs into main runs/.
+- 2026-12-15 17:50 smoke OK; M3E/M3F/M1C training started (afterok on smoke). Full pytest 29/29 (job 10106360).
+- 2026-12-16 00:10-01:09 all 7 new training runs FINISHED (50000 updates each).
+- GAP: the 5-minute session cron did NOT fire between 2026-12-15 17:50 and 2026-12-16 12:51 (it only runs while the Claude session is open and idle). No checks or follow-up happened in that window. From now on follow-up work is chained as Slurm dependency jobs so it does not rely on the session.
+- 2026-12-16 13:00 fixed evaluate.py path bug; submitted 10188715 (repro M2/M3 + val eval of all 11 runs).
