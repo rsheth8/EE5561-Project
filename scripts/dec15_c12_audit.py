@@ -175,8 +175,10 @@ def part_c(scenes):
         agree = ok & ~dis & ~border[..., None] & ~bright & ~dark
         disr = dis & ~border[..., None] & ~bright & ~dark
         other = ~(agree | disr | bright | dark | border[..., None])
-        regions = {"agree": agree, "disagree": disr, "bright_ref": bright, "dark_ref": dark,
-                   "border16": np.broadcast_to(border[..., None], L[1].shape), "other": other}
+        shp = L[1].shape
+        regions = {k: np.broadcast_to(v, shp) for k, v in
+                   {"agree": agree, "disagree": disr, "bright_ref": bright, "dark_ref": dark,
+                    "border16": border[..., None], "other": other}.items()}
         preds = {"C0": radiance(L[1], t[1]), "C1": merge(L, t, [ones] * 3, CFG, False), "C2": merge(L, t, [ones] * 3, CFG, True)}
         # rejected weights in C2: weight that C1 would give but C2 zeroes
         rej = np.zeros_like(L[1], bool)
