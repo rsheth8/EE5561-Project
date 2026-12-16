@@ -89,3 +89,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 15:50 C123 smoke (010) OK and reproduced identically in the full run; full eval 3/27.
 - 2026-12-16 16:12 C123 v1 eval COMPLETE + tables; v2 chained (10207160).
 - 2026-12-16 16:20 C123 case panels job 10208865 submitted.
+- 2026-12-16 16:20 C123 case panels done (results/dec15/c123/cases/: 091 align_helps +9.77 dB, 050 m3_loses -1.14, 073 m3_wins +0.98).
