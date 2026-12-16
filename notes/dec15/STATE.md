@@ -41,7 +41,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 
 - [x] S9b diagnostic figure panels DONE results/dec15/cases/ (6 cases + crop_manifest.json; ManStanding is both align_hurts and m3_wins; in EXTRA/006 the input-only crop favours M3 slightly although the entry loses -0.41 dB). Was: (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
 - [x] S5.6 C3 checks PASS on all 5 val scenes x 2 frames (results/dec15/c12_audit/D_c3_checks.csv): warped err << unwarped and << negated flow; H ratio matches t ratio; invalid samples 0; warp/convert order changes C3 by ~3e-4 mu
-- [ ] S11 Challenge123 GO (Zijian 15:00 Dec 16, all 3 questions as recommended). Phases in notes/dec15/CHALLENGE123_PLAN.md; data in $HDR_STORE/challenge123/ (own dir, untrusted); gate after audit; cut-off Dec 17 12:00
+- [~] S11 Challenge123 v1 DONE (results/dec15/c123/: 27x15=405 rows; M3-M2 = -0.249/-0.285/+0.242, mean -0.097 +/- 0.295; M1-M0 +2.80; C3 35.04 > C0 32.42; M1C 37.98 > M2 37.76 single seed). v2 (4 new runs) job 10207160 afterok 10201805. Was: GO (Zijian 15:00 Dec 16, all 3 questions as recommended). Phases in notes/dec15/CHALLENGE123_PLAN.md; data in $HDR_STORE/challenge123/ (own dir, untrusted); gate after audit; cut-off Dec 17 12:00
 
 - [ ] S6b M1/M1C seeds 5562/5563 (Zijian Dec 16: run experiments first, mark for Rahil): jobs 10201801-04; post job 10201805 (val eval 15 runs -> freeze v2 -> test eval); then extend tables (paired M1C-M1, M2-M1C per seed)
 - [x] FOR RAHIL: notes/dec15/FOR_RAHIL_REVIEW.md (M1C design NEEDS AGREEMENT, C1/C2 finding his, case panels, results to check, contributions); banner in README.md
@@ -87,3 +87,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 15:25 C123 audit PASS (all 27: 1080x1920, t=1,4,16, s2 0.999, ref=middle, no overlap); freeze v1 committed f80d5a4; smoke+full eval job submitted (logs/dec15/c123_run.out).
 - 2026-12-16 15:33 C123 eval job queued (est. start 17:09); tables script written.
 - 2026-12-16 15:50 C123 smoke (010) OK and reproduced identically in the full run; full eval 3/27.
+- 2026-12-16 16:12 C123 v1 eval COMPLETE + tables; v2 chained (10207160).

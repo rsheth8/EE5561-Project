@@ -108,3 +108,16 @@ slightly favours M3 although M3 loses on the whole entry.
 Both of you must confirm the contribution statements. For accuracy: the December code, runs, tables and
 figures listed above were produced by the coding assistant at Zijian's direction (log:
 `notes/dec15/STATE.md`). Report prose must be written by you two.
+
+---
+
+## 6. Challenge123 frozen external evaluation: FYI / CHECK (originally your proposed follow-up)
+
+Zijian decided on Dec 16 to run it (plan and decisions: `notes/dec15/CHALLENGE123_PLAN.md`).
+Convention audit of the 27 test samples passed all pre-set gates before any model output
+(`results/dec15/c123/audit/`): 1080x1920, t = 1/4/16, H_gt = L_2^2.2/t_2 with median scale 0.999,
+middle frame = reference for 27/27, no overlap with Kalantari training. Rules frozen first
+(`results/dec15/c123/c123_freeze_v1.json`, commit f80d5a4). Results (`results/dec15/c123/summary.csv`,
+`paired_all.csv`): Kalantari-trained models, no tuning; not comparable to SAFNet's published numbers.
+M3-M2 per seed -0.249 / -0.285 / +0.242 dB (mean -0.097, sample SD 0.295). Please check the audit
+and whether you agree with including it. The dataset card states no licence; it is used with citation.
