@@ -39,6 +39,10 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S14 package: ZIP built by scripts/build_package.sh; fresh-extract acceptance test PASS (10194173, results/dec15/package_fresh_test.log): env from README, 11 weight hashes OK, pytest 25 pass/4 data-skips, demo M2/M3 PeopleTalking == reported (diff 0), regenerated test tables identical. REMAINING (Zijian): upload weights_for_drive to Google Drive, put link in README.txt section 5, test download from another account, rebuild ZIP.
 - [x] S10 scaffold results/dec15/safnet_comparison_scaffold.md: our-pipeline facts only; SAFNet column left for the students (plan: both read SAFNet Sec. 3 and write it)
 
+- [ ] S9b diagnostic figure panels (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
+- [ ] S5.6 C3 checks: flow direction / validity / source ordering / convert-then-warp order on real data (beyond tests/test_warp.py)
+- [ ] (ask Zijian) S11 Challenge123: convention audit + smoke only if he wants it
+
 ## Log (newest last)
 - 2026-12-15 14:58 submitted 4 paired-seed jobs.
 - 2026-12-15 17:13 all 4 running; M2 s5562 step 2000 val PSNR-mu 35.454 (orig seed 5561: 35.359).
@@ -66,3 +70,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:02 test-set gate stats job 10195904 submitted.
 - 2026-12-16 14:06 test gate stats done; SAFNet scaffold written. All agent TODOs done; remaining items need Zijian/Rahil.
 - 2026-12-16 14:08 package rebuilt at 2e222d4 (still needs Drive link).
+- 2026-12-16 14:25 Zijian asked why items remain: S9 figures and S5.6 were missed when I split the plan into TODOs (my error); added now.
