@@ -1,0 +1,6 @@
+# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec15-test-eval/20261216-131050; sd = sample SD across seeds (n-1)
+model,n_seeds,psnr_mu_all15_mean,psnr_mu_all15_sd
+M2,3,43.18245189842273,0.1916916895580553
+M3,3,43.24000427077832,0.1175069986499847
+d = M3 - M2,3,0.05755237235560757,0.13976099937799913
+d = M3 - M2 (13 groups),3,0.08500873173423129,0.1527878889210965

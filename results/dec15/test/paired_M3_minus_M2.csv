@@ -1,0 +1,5 @@
+# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec15-test-eval/20261216-131050; d_s = mean over entries of PSNRmu(M3_s) - PSNRmu(M2_s)
+seed,d_psnr_mu_all15,d_psnr_mu_13groups,d_psnr_mu_posthoc_excl_ManStanding,wins,losses,ties
+5561,0.08852458424811308,0.1022436380299175,-0.010491259947206137,9,6,0
+5562,0.17922922975952957,0.2284483649214206,0.05151484329984868,8,7,0
+5563,-0.09509669694081993,-0.07566580774864426,-0.15472474919210352,3,12,0

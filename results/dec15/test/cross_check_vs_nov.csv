@@ -1,0 +1,10 @@
+# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec15-test-eval/20261216-131050; November = results/rahil/frozen-test (cu118/OpenCV 4.10.0); differences reflect runtime, reported not corrected
+dec_name,n,max_abs_d_psnr_mu,mean_psnr_mu_nov,mean_psnr_mu_dec
+C0,15.0,7.105427357601002e-15,38.188736890726176,38.188736890726176
+C1,15.0,7.105427357601002e-15,24.901398985783143,24.901398985783143
+C2,15.0,7.105427357601002e-15,28.314809394189805,28.314809394189805
+C3,15.0,0.21305775603571675,35.08743130025895,35.114313054502894
+M0,15.0,2.9351735477689544e-06,42.90269556660595,42.90269552976721
+M1,15.0,0.10077848936965239,42.82119097423028,42.8007455745062
+M2_s5561,15.0,0.20778057981625153,43.3024213197377,43.281226216263136
+M3_s5561,15.0,0.10184029575305686,43.38803866315073,43.36975080051125

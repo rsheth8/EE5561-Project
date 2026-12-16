@@ -105,9 +105,9 @@ def main():
 
     nov = pd.read_csv(REPO / "results/rahil/frozen-test/per_scene_metrics.csv")
     nmap = {"M2": "M2_s5561", "M3": "M3_s5561"}
-    nov["method_dec"] = nov.method.map(lambda m: nmap.get(m, m))
-    x = nov.merge(df, left_on=["scene", "method_dec"], right_on=["entry", "method"], suffixes=("_nov", "_dec"))
-    cc = x.groupby("method_dec").apply(lambda g: pd.Series({
+    nov["dec_name"] = nov.method.map(lambda m: nmap.get(m, m))
+    x = nov.merge(df, left_on=["scene", "dec_name"], right_on=["entry", "method"], suffixes=("_nov", "_dec"))
+    cc = x.groupby("dec_name").apply(lambda g: pd.Series({
         "n": len(g), "max_abs_d_psnr_mu": (g.psnr_mu_dec - g.psnr_mu_nov).abs().max(),
         "mean_psnr_mu_nov": g.psnr_mu_nov.mean(), "mean_psnr_mu_dec": g.psnr_mu_dec.mean()})).reset_index()
     write(cc, "cross_check_vs_nov.csv", src, "November = results/rahil/frozen-test (cu118/OpenCV 4.10.0); differences reflect runtime, reported not corrected")
