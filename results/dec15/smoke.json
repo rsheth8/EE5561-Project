@@ -1,0 +1,136 @@
+{
+  "device": "NVIDIA A100-SXM4-40GB",
+  "train_scenes_used": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006"
+  ],
+  "val_scene": "025",
+  "variants": {
+    "M3E": {
+      "n_params": 1668357,
+      "losses": [
+        0.41249483823776245,
+        0.3121856451034546,
+        0.20577213168144226
+      ],
+      "gate_cue_channel_means_L1": [
+        0.3835976719856262,
+        0.4265400767326355,
+        1.0,
+        1.0
+      ],
+      "raw_cue_channel_means_L1": [
+        0.3835976719856262,
+        0.4265400767326355,
+        1.0,
+        0.39733922481536865
+      ],
+      "added_path_grad_norm": [
+        {
+          "gate1": 2.225467142125126e-06,
+          "gate3": 3.5101106732327025e-07
+        },
+        {
+          "gate1": 4.681610619172716e-07,
+          "gate3": 2.5383255888300482e-06
+        },
+        {
+          "gate1": 3.5723426208278397e-06,
+          "gate3": 2.140714059351012e-06
+        }
+      ],
+      "gate_zero_outside_valid": true,
+      "loss_finite": true,
+      "added_path_grad_nonzero_after_step1": true,
+      "fullres_s": 16.359204530715942,
+      "fullres_finite": true,
+      "fullres_metrics_untrained": {
+        "psnr_l": 7.256053742366073,
+        "psnr_mu": 6.512097366922171,
+        "ssim_l": 0.17909204438510762,
+        "ssim_mu": 0.58143305881907
+      }
+    },
+    "M3F": {
+      "n_params": 1668357,
+      "losses": [
+        0.41249483823776245,
+        0.3121856451034546,
+        0.20577213168144226
+      ],
+      "gate_cue_channel_means_L1": [
+        1.0,
+        1.0,
+        1.0,
+        0.39733922481536865
+      ],
+      "raw_cue_channel_means_L1": [
+        0.3835976719856262,
+        0.4265400767326355,
+        1.0,
+        0.39733922481536865
+      ],
+      "added_path_grad_norm": [
+        {
+          "gate1": 2.224346189905191e-06,
+          "gate3": 2.9644158416886057e-07
+        },
+        {
+          "gate1": 4.999108114134287e-07,
+          "gate3": 2.4190098883991595e-06
+        },
+        {
+          "gate1": 3.1327924716606503e-06,
+          "gate3": 1.5706217482147622e-06
+        }
+      ],
+      "gate_zero_outside_valid": true,
+      "loss_finite": true,
+      "added_path_grad_nonzero_after_step1": true,
+      "fullres_s": 0.3761112689971924,
+      "fullres_finite": true,
+      "fullres_metrics_untrained": {
+        "psnr_l": 7.256053891056698,
+        "psnr_mu": 6.51209739814708,
+        "ssim_l": 0.17909206045583606,
+        "ssim_mu": 0.5814330721380884
+      }
+    },
+    "M1C": {
+      "n_params": 1669639,
+      "losses": [
+        0.4112548232078552,
+        0.3107392191886902,
+        0.2039312720298767
+      ],
+      "added_path_grad_norm": [
+        {
+          "adapt1": 0.0010860883630812168,
+          "adapt3": 0.0010539147770032287
+        },
+        {
+          "adapt1": 0.0012754342751577497,
+          "adapt3": 0.0013334996765479445
+        },
+        {
+          "adapt1": 0.0016671294579282403,
+          "adapt3": 0.0019110427238047123
+        }
+      ],
+      "loss_finite": true,
+      "added_path_grad_nonzero_after_step1": true,
+      "fullres_s": 2.58205246925354,
+      "fullres_finite": true,
+      "fullres_metrics_untrained": {
+        "psnr_l": 7.375352118490987,
+        "psnr_mu": 6.541819765257628,
+        "ssim_l": 0.18050672123740163,
+        "ssim_mu": 0.5820234768448832
+      }
+    }
+  }
+}
