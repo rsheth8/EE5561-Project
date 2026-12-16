@@ -1,0 +1,32 @@
+{
+  "test_dir": "/projects/standard/ee5561/shared/zha00175_hdr/challenge123/raw/Test",
+  "n_samples": 27,
+  "gates": {
+    "G1_layout": true,
+    "G2_encoding": true,
+    "G3_ordering": true,
+    "G4_target": true,
+    "G5_reference": true,
+    "G6_radiometry": true,
+    "G7_overlap": true
+  },
+  "GATE_PASS": true,
+  "info": {
+    "shapes": {
+      "1080x1920x3": 27
+    },
+    "t_sets": {
+      "1 4 16": 27
+    },
+    "needs_tiling_any": false,
+    "median_s2": 0.999061221074866,
+    "median_relerr_gamma2.2": 8.42451847624659e-05,
+    "median_relerr_linear": 0.30355583533733405,
+    "best_k_counts": {
+      "2": 27
+    },
+    "target_max_max": 0.99609375,
+    "thumb_ncc_flags_gt_0.97": []
+  },
+  "conventions": "LDR / 65535; t = 2^(e - min e); radiance L^2.2 / t; middle frame = reference"
+}

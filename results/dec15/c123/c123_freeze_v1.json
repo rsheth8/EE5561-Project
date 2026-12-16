@@ -1,0 +1,141 @@
+{
+  "frozen_at": "2026-12-16T15:21:17",
+  "purpose": "Frozen cross-dataset evaluation on the Challenge123 TEST split (27 samples) of checkpoints trained only on Kalantari, plus C0-C3. No training, tuning, threshold or checkpoint changes. Not comparable to SAFNet's published scores (SAFNet trained on Challenge123 training data).",
+  "decision": "Zijian, 2026-12-16 15:00 CST: go; licence/out-of-distribution/tiling questions answered as recommended (notes/dec15/CHALLENGE123_PLAN.md)",
+  "c123": {
+    "test_dir": "/projects/standard/ee5561/shared/zha00175_hdr/challenge123/raw/Test",
+    "samples": [
+      "010",
+      "016",
+      "037",
+      "042",
+      "050",
+      "055",
+      "063",
+      "064",
+      "066",
+      "067",
+      "071",
+      "073",
+      "079",
+      "091",
+      "092",
+      "098",
+      "101",
+      "102",
+      "106",
+      "114",
+      "121",
+      "125",
+      "128",
+      "132",
+      "134",
+      "136",
+      "138"
+    ],
+    "zip_sha256": "3d5af1790b3d8da38363709ba34b95e8a1065299969ad84b5a145d8acdd23c0a",
+    "audit": "results/dec15/c123/audit/audit_summary.json (all gates G1-G7 passed before any model output)",
+    "conventions": "LDR / 65535; t = 2^(e - min e); radiance L^2.2 / t; middle frame = reference",
+    "resolution": "1080x1920 for all 27 (2.07 MP): no tiling (rule: >6 MP)",
+    "exposures": "t = 1, 4, 16 for all 27"
+  },
+  "runs": {
+    "M0": {
+      "variant": "M0",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M0/20261123-150849/step_050000.pt",
+      "checkpoint_sha256": "7d67b9a8d04dd358e080b8eb1969bc6e2b6281ff0c004514a14a4fcc772fd97d"
+    },
+    "M1": {
+      "variant": "M1",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M1/20261123-152837/step_050000.pt",
+      "checkpoint_sha256": "9854108121411b5006a445553cbb0b274e5fb1670ac0638c5f41091464ea6e31"
+    },
+    "M2_s5561": {
+      "variant": "M2",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M2/20261123-152844/step_050000.pt",
+      "checkpoint_sha256": "0ffedf95657542d64bd18ba5aa15801abba38c3b9042810f4d8e05597312c537"
+    },
+    "M3_s5561": {
+      "variant": "M3",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/pilot_M3/20261123-153159/step_050000.pt",
+      "checkpoint_sha256": "851763d23aaf0beb81666956e12636efe41c43aa627e27672fa0c85970c88564"
+    },
+    "M2_s5562": {
+      "variant": "M2",
+      "seed": 5562,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M2_s5562/20261215-170715/step_048000.pt",
+      "checkpoint_sha256": "a291cf20ccdacdf655f14e142353ea346a34fe6ac3764e0a1ca617f8059534e9"
+    },
+    "M3_s5562": {
+      "variant": "M3",
+      "seed": 5562,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M3_s5562/20261215-171325/step_050000.pt",
+      "checkpoint_sha256": "3e0a885b5110f4040d19d2a7c1fe8a45f6a637d58ba04296b68cefea36df6bb2"
+    },
+    "M2_s5563": {
+      "variant": "M2",
+      "seed": 5563,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M2_s5563/20261215-170755/step_048000.pt",
+      "checkpoint_sha256": "50b6bbe95adf4d3eaf1bcf262da5f5187fd5110c3b9e997797e665d28cc071b2"
+    },
+    "M3_s5563": {
+      "variant": "M3",
+      "seed": 5563,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M3_s5563/20261215-171335/step_048000.pt",
+      "checkpoint_sha256": "1f8381794b24029e24d3da3fe3dd0d9aa2fb63965003f19641d2f285b4294f5a"
+    },
+    "M3E_s5561": {
+      "variant": "M3E",
+      "seed": 5561,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/abl_M3E_s5561/20261215-175116/step_050000.pt",
+      "checkpoint_sha256": "306c2688a1f0c26d4ca19060bc03c044db0189995edccc8fb1df44f44e51e1bd"
+    },
+    "M3F_s5561": {
+      "variant": "M3F",
+      "seed": 5561,
+      "selected_step": 48000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/abl_M3F_s5561/20261215-175543/step_048000.pt",
+      "checkpoint_sha256": "5514a0e76fbd635f2c5158914ca571f5690d0e011290c7c1fa998ae8bef27a7a"
+    },
+    "M1C_s5561": {
+      "variant": "M1C",
+      "seed": 5561,
+      "selected_step": 46000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/cap_M1C_s5561/20261215-180538/step_046000.pt",
+      "checkpoint_sha256": "fdd49659933bfa42ed566b33b68bce8e7125743a897a759334a9d3722158e25e"
+    }
+  },
+  "selection_rule": "best mean val PSNR-mu among eval steps <= 50000 (validation only; fixed before this file)",
+  "classical": {
+    "methods": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "constants_file": "configs/classical.json"
+  },
+  "metrics": "hdr.metrics.all_metrics: PSNR-L, SSIM-L on clip(H,0,1); PSNR-mu, SSIM-mu on mu-law (mu=5000). Primary: PSNR-mu.",
+  "aggregation": {
+    "primary": "equal-sample mean over all 27 test samples for each method",
+    "paired": "for each seed with both M2 and M3: d_s = mean over samples of PSNRmu(M3_s) - PSNRmu(M2_s); mean and sample SD (n-1) across seeds; wins/losses",
+    "other_pairs": "M1C-M1, M2-M1C, M2-M1 per available seed, same way"
+  },
+  "smoke": "sample 010 is evaluated first as a pipeline check (all methods); disclosed as seen first; no change of any setting may follow from it except fixing a crash",
+  "version": 1,
+  "v1_note": "11 runs of results/dec15/test_freeze.json; M1/M1C seeds 5562/5563 will be added as a v2 with identical rules after their validation selection.",
+  "git_commit_of_freeze": "d3b24cee47cac6749bfb59bf1db9c5a20dbbab32"
+}
