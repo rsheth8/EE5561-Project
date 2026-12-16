@@ -55,3 +55,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:18 README.txt drafted (placeholders: Drive link [Zijian], ALIGN_S [from test timing]); test eval 8/15.
 - 2026-12-16 13:25 test eval COMPLETE; test tables written (results/dec15/test/).
 - 2026-12-16 13:28 demo check job 10191045 submitted (demo.py vs test-eval float, + CPU run).
+- 2026-12-16 13:26 demo check 10191045 failed (script cd'd to snapshot of a later HEAD); fixed, resubmitted.
