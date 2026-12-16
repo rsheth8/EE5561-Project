@@ -36,7 +36,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S8 val analysis: results/dec15/val/ (per_scene, per_run_mean, paired_M3_minus_M2, seed_summary, controls, paired_seeds.png, manifest.json) from runs/dec15-val-eval/20261216-125609 (eval == training val log, max diff 0). d_s = -0.043/-0.164/-0.045, mean -0.084, sample SD 0.069. Duplicate-group sensitivity is a TEST-set item, do with test eval.
 - [x] S8 test eval: freeze committed f86ba43 (results/dec15/test_freeze.json) BEFORE scoring; scripts/dec15_test_eval.py + scripts/dec15_test_tables.py; job 10189587 COMPLETE (225 rows) -> results/dec15/test/. d_s(test) = +0.089/+0.179/-0.095, mean +0.058, SD 0.140 (sign flips). Cross-check vs Nov: C0-C2, M0 identical (<1e-5 dB); flow-dependent C3/M1/M2/M3 differ up to 0.21 dB/entry (OpenCV 4.10 vs 5.1 DIS).
 - [~] S9 gate stats on VAL done: results/dec15/gates/ (all gated runs mostly favour the aligned path, mean g ~0.88-0.98 on valid pixels; corr(g, r) ~0.78 M3 / 0.85 M3F vs 0.05 M2; M3E corr(g, q_w) 0.57). Repeat on test outputs after 10189587.
-- [ ] S14 package: demo.py written (standalone, checkpoint + raw scene folder; to test vs test-eval floats on GPU); TODO README.txt, weights manifest, ZIP build script, fresh-extract test
+- [ ] S14 package: demo.py PASS: bit-identical to test-eval float (GPU), CPU run OK ~30 s (results/dec15/demo_check.json); TODO README.txt, weights manifest, ZIP build script, fresh-extract test
 - [ ] S10 SAFNet fact sheet (section-cited facts only, no prose for the report)
 
 ## Log (newest last)
@@ -56,3 +56,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:25 test eval COMPLETE; test tables written (results/dec15/test/).
 - 2026-12-16 13:28 demo check job 10191045 submitted (demo.py vs test-eval float, + CPU run).
 - 2026-12-16 13:26 demo check 10191045 failed (script cd'd to snapshot of a later HEAD); fixed, resubmitted.
+- 2026-12-16 13:30 demo check PASS (10191220); C1/C2 audit script written, running on CPU node.
