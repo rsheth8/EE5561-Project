@@ -1,0 +1,61 @@
+{
+  "new": "runs/dec15-repro-M2M3/20261216-125517",
+  "ref": "runs/variants-eval-v1/20261123-223749",
+  "items": {
+    "M2/025": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M2/045": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M2/051": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M2/056": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M2/062": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M3/025": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M3/045": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M3/051": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M3/056": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    },
+    "M3/062": {
+      "bit_identical": true,
+      "max_abs_diff": 0.0
+    }
+  },
+  "mean_metric_diff": {
+    "M2": {
+      "psnr_l": 0.0,
+      "psnr_mu": 0.0,
+      "ssim_l": 0.0,
+      "ssim_mu": 0.0
+    },
+    "M3": {
+      "psnr_l": 0.0,
+      "psnr_mu": 0.0,
+      "ssim_l": 0.0,
+      "ssim_mu": 0.0
+    }
+  },
+  "all_bit_identical": true
+}

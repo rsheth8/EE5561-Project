@@ -29,7 +29,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 
 ## TODO (in priority order; mark [x] when done, with evidence path)
 - [x] S3 inventory: all 4 frozen checkpoints match test_protocol_frozen.json in MSI store and release/ (results/dec15/inventory.json); env == requirements.txt
-- [ ] S3.5 reproduce M2 + M3 on val: first try 10105554 FAILED (evaluate.py path bug under snapshots, fixed in next commit); rerun inside job 10188715
+- [x] S3.5 reproduce M2 + M3 on val: PASS, all 10 outputs bit-identical to Nov 23, metric diffs 0 (results/dec15/repro_M2M3_vs_nov23.json; first try 10105554 failed on a path bug, fixed)
 - [x] S7 M3E/M3F implemented (hdr/gate.py cue_mode), tests/test_cue_modes.py 12/12, smoke OK (results/dec15/smoke.json); trained 10106471/10106472, finished Dec 16 ~01:00
 - [x] S6 M1C proposal (hdr/capacity.py, 1,669,639 params = M2 +0.077%), tests/test_capacity.py, smoke OK; trained 10106473, finished Dec 16 01:08. NEEDS TEAM AGREEMENT on design.
 - [ ] S5 C1/C2 audit tooling (synthetic radiometry, pixel trace, per-region counts) -> results/dec15/c12_audit/
@@ -47,3 +47,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 00:10-01:09 all 7 new training runs FINISHED (50000 updates each).
 - GAP: the 5-minute session cron did NOT fire between 2026-12-15 17:50 and 2026-12-16 12:51 (it only runs while the Claude session is open and idle). No checks or follow-up happened in that window. From now on follow-up work is chained as Slurm dependency jobs so it does not rely on the session.
 - 2026-12-16 13:00 fixed evaluate.py path bug; submitted 10188715 (repro M2/M3 + val eval of all 11 runs).
+- 2026-12-16 12:57 repro M2/M3 PASS (bit-identical); val eval of 11 runs running in 10188715; wrote scripts/dec15_val_tables.py.
