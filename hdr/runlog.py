@@ -92,7 +92,8 @@ def load_json(path) -> dict:
     return json.loads(Path(path).read_text())
 
 
-STORE = Path(os.environ.get("HDR_STORE", "/projects/standard/ee5561/shared/zha00175_hdr"))
+# Optional large-file store (checkpoints/outputs symlinked from run dirs). Unset -> plain dirs.
+STORE = Path(os.environ["HDR_STORE"]) if os.environ.get("HDR_STORE") else None
 
 
 def big_dir(rd: Path, name: str) -> Path:
@@ -101,7 +102,7 @@ def big_dir(rd: Path, name: str) -> Path:
     d = rd / name
     if d.exists():
         return d
-    if STORE.exists():
+    if STORE is not None and STORE.exists():
         try:
             rel = rd.relative_to((REPO / "runs").resolve())
         except ValueError:
