@@ -1,5 +1,8 @@
 # EE5561 Team HDR
 
+> **Rahil: please read [notes/dec15/FOR_RAHIL_REVIEW.md](notes/dec15/FOR_RAHIL_REVIEW.md).** It lists the December items that need your agreement (M1C capacity-control design, contributions), the C1/C2 audit finding you lead, and new results to check.
+
+
 Rahil Sheth and Zijian Zhang, University of Minnesota, Fall 2026.
 We study ghosting when merging bracketed exposures, using classical controls and an AHDRNet-style original/aligned feature gate.
 

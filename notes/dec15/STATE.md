@@ -43,6 +43,9 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S5.6 C3 checks PASS on all 5 val scenes x 2 frames (results/dec15/c12_audit/D_c3_checks.csv): warped err << unwarped and << negated flow; H ratio matches t ratio; invalid samples 0; warp/convert order changes C3 by ~3e-4 mu
 - [ ] (ask Zijian) S11 Challenge123: convention audit + smoke only if he wants it
 
+- [ ] S6b M1/M1C seeds 5562/5563 (Zijian Dec 16: run experiments first, mark for Rahil): jobs 10201801-04; post job 10201805 (val eval 15 runs -> freeze v2 -> test eval); then extend tables (paired M1C-M1, M2-M1C per seed)
+- [x] FOR RAHIL: notes/dec15/FOR_RAHIL_REVIEW.md (M1C design NEEDS AGREEMENT, C1/C2 finding his, case panels, results to check, contributions); banner in README.md
+
 ## Log (newest last)
 - 2026-12-15 14:58 submitted 4 paired-seed jobs.
 - 2026-12-15 17:13 all 4 running; M2 s5562 step 2000 val PSNR-mu 35.454 (orig seed 5561: 35.359).
@@ -74,3 +77,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:35 case panels job 10198324 and C3 checks job 10198433 submitted (CPU).
 - 2026-12-16 14:32 C3 checks PASS; case panels v1 made, revising (diff map, titles).
 - 2026-12-16 14:34 case panels final (10199171).
+- 2026-12-16 14:55 submitted M1/M1C seeds 5562/5563 + chained post job; wrote FOR_RAHIL_REVIEW.md.

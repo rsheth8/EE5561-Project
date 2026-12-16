@@ -5,7 +5,8 @@ Ghost-free multi-exposure HDR on the Kalantari SIGGRAPH 2017 dataset. The code t
 evaluates an AHDRNet-style baseline (M0), an aligned-input baseline (M1), and a dual-path
 original/aligned feature gate with constant cues (M2) or measured reliability cues (M3), plus
 classical merges C0-C3, cue ablations (M3E exposure cues only, M3F flow-related cues only) and a
-capacity control (M1C). All paths below are relative to this folder.
+capacity control (M1C; design is a proposal awaiting team agreement, see
+notes/dec15/FOR_RAHIL_REVIEW.md). All paths below are relative to this folder.
 
 
 1. WHAT EACH COMMAND REPRODUCES
