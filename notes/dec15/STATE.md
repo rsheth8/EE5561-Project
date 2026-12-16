@@ -83,3 +83,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 15:00 Zijian: GO on Challenge123.
 - 2026-12-16 15:15 Challenge123: download 10202577 (msilarge) -> audit (afterok) submitted. Gate decided by results/dec15/c123/audit/audit_summary.json.
 - 2026-12-16 15:12 C123 zip downloaded (size OK, sha256 3d5af179...), unzip -t OK, extracting; evaluator scripts/c123_eval.py committed (tiling rule fixed: >6MP -> 1024 tiles, 64 margin).
+- 2026-12-16 15:18 C123 extraction complete (1845/1845 files; download job marked FAILED only by find|head pipefail); audit resubmitted.
