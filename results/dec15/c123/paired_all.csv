@@ -1,0 +1,16 @@
+# Challenge123 TEST split (27 samples, 1080x1920, t = 1/4/16), full image, mu = 5000, equal-sample means; checkpoints trained only on Kalantari (frozen cross-dataset evaluation, no tuning; not comparable to SAFNet's published scores); rules frozen before any output (results/dec15/c123/c123_freeze_v*.json); runtime torch 2.7.1+cu126 / OpenCV 5.1.0; sources runs/c123-eval/20261216-154614; d = mean over samples of PSNR-mu(a) - PSNR-mu(b) per seed; sd = sample SD across seeds (n-1); single-seed rows are exploratory
+comparison,seed,d_psnr_mu,wins,losses,sd_across_seeds,n_seeds
+M3 - M2,5561,-0.24934203882641928,8.0,19.0,,
+M3 - M2,5562,-0.28451199043025116,8.0,19.0,,
+M3 - M2,5563,0.24245222575958497,18.0,9.0,,
+M3 - M2,mean,-0.0971339344990285,,,0.29461551478723164,3.0
+M1C - M1,5561,0.4266554112986139,13.0,14.0,,
+M1C - M1,mean,0.4266554112986139,,,,1.0
+M2 - M1C,5561,-0.21640710825122852,15.0,12.0,,
+M2 - M1C,mean,-0.21640710825122852,,,,1.0
+M2 - M1,5561,0.21024830304738537,15.0,12.0,,
+M2 - M1,mean,0.21024830304738537,,,,1.0
+M3E - M2,5561,-0.20909914895545414,10.0,17.0,,
+M3E - M2,mean,-0.20909914895545414,,,,1.0
+M3F - M2,5561,-0.7019616480743646,6.0,21.0,,
+M3F - M2,mean,-0.7019616480743646,,,,1.0
