@@ -39,6 +39,7 @@ from hdr.metrics import mu_law  # noqa: E402
 
 OUT = REPO / "results" / "dec15" / "cases"
 ERR_VMAX = 0.15
+DIFF_VMAX = 0.02
 SEEDS = (5561, 5562, 5563)
 
 
@@ -114,21 +115,24 @@ def main():
             ax[0, c].set_title(t, fontsize=9)
         for c, m in enumerate(["C3", "M0", "M1", "M2_s5561", "M3_s5561"]):
             ax[1, c].imshow(to_uint8(P[m][sl]))
-            ax[1, c].set_title(f"{m} ({err[m][sl].mean():.4f}); entry PSNR-mu {piv.loc[key, m]:.2f}", fontsize=9)
+            ax[1, c].set_title(f"{m.replace('_s5561', '')}  crop {err[m][sl].mean():.4f} / entry {piv.loc[key, m]:.2f} dB", fontsize=8)
         ax[1, 5].imshow(cz["r"][k][sl], cmap="gray", vmin=0, vmax=1)
         ax[1, 5].set_title(f"cue r (FB consistency), L{2 * k + 1}", fontsize=9)
         ax[1, 6].imshow(cz["q_w"][k][sl], cmap="gray", vmin=0, vmax=1)
         ax[1, 6].set_title(f"cue q^w (exposure), L{2 * k + 1}", fontsize=9)
-        for c, m in enumerate(["M0", "M1", "M2_s5561", "M3_s5561", "C3"]):
+        for c, m in enumerate(["M0", "M1", "M2_s5561", "M3_s5561"]):
             hm = ax[2, c].imshow(err[m][sl], cmap="inferno", vmin=0, vmax=ERR_VMAX)
-            ax[2, c].set_title(f"|mu err| {m}", fontsize=9)
+            ax[2, c].set_title(f"|mu err| {m.replace('_s5561', '')}", fontsize=9)
+        dd = err["M3_s5561"][sl] - err["M2_s5561"][sl]
+        ax[2, 4].imshow(dd, cmap="coolwarm", vmin=-DIFF_VMAX, vmax=DIFF_VMAX)
+        ax[2, 4].set_title(f"err(M3) - err(M2): blue = M3 better (+-{DIFF_VMAX})", fontsize=8)
         for c, m in enumerate(["M2_s5561", "M3_s5561"], start=5):
             gm = G[m][gk][sl]
             ax[2, c].imshow(gm, cmap="viridis", vmin=0, vmax=1)
             ax[2, c].set_title(f"gate {gk} {m} (mean {gm.mean():.3f})", fontsize=9)
         for a in ax.ravel():
             a.axis("off")
-        fig.colorbar(hm, ax=ax[2, :5], fraction=0.02, label=f"|mu(H)-mu(H_gt)| (0..{ERR_VMAX})")
+        fig.colorbar(hm, ax=ax[2, :4], fraction=0.02, label=f"|mu(H)-mu(H_gt)| (0..{ERR_VMAX})")
         fig.suptitle(f"{tag}: {key} - case chosen because: {why} (post-hoc); crop x={x}, y={y}, {w}x{h} ({crop_rule})", fontsize=11)
         fp = OUT / f"case_{tag}.png"
         fig.savefig(fp, dpi=70)
@@ -141,7 +145,7 @@ def main():
         fp.with_suffix(".txt").write_text(
             f"Test entry {key}; case '{tag}' chosen post-hoc because {why}. Crop x={x}, y={y}, {w}x{h}: {crop_rule}.\n"
             f"Rows: inputs/target/C0/C1; C3, M0, M1, M2 (seed 5561), M3 (seed 5561), cues r and q^w of L{2 * k + 1}; "
-            f"mu-error maps (shared 0..{ERR_VMAX}) and gates {gk} of M2/M3. Titles give crop mu-MAE and whole-entry PSNR-mu.\n"
+            f"mu-error maps (shared 0..{ERR_VMAX}), M3-minus-M2 error difference (diverging, +-{DIFF_VMAX}; blue = M3 lower error), and gates {gk} of M2/M3. Titles give crop mu-MAE and whole-entry PSNR-mu.\n"
             f"Display: mu-law (mu=5000) of clip(H,0,1), identical for all HDR panels. Cues are estimated (DIS flow), not motion ground truth. "
             f"Source: {ev}. Prepared by the coding assistant for Rahil's review.\n")
         print(tag, key, why, box)
