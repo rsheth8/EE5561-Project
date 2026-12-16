@@ -35,9 +35,9 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [x] S5 C1/C2 audit EVIDENCE in results/dec15/c12_audit/ (for Rahil to review and state the finding): synthetic round trip max rel err 1.7e-4; moved patch C1 35% -> C2 1.8e-4; invalid strip ignored; 6 pixel traces match merge(). Val: C2 fixes 'disagree' region (0.054 -> 0.0048 mu-err) but dark-reference (m<0.1) and mixed regions keep C1-level error (0.086 vs C0 0.009) because rejection only acts where the reference channel is in [0.1,0.9]. No code bug found by these checks.
 - [x] S8 val analysis: results/dec15/val/ (per_scene, per_run_mean, paired_M3_minus_M2, seed_summary, controls, paired_seeds.png, manifest.json) from runs/dec15-val-eval/20261216-125609 (eval == training val log, max diff 0). d_s = -0.043/-0.164/-0.045, mean -0.084, sample SD 0.069. Duplicate-group sensitivity is a TEST-set item, do with test eval.
 - [x] S8 test eval: freeze committed f86ba43 (results/dec15/test_freeze.json) BEFORE scoring; scripts/dec15_test_eval.py + scripts/dec15_test_tables.py; job 10189587 COMPLETE (225 rows) -> results/dec15/test/. d_s(test) = +0.089/+0.179/-0.095, mean +0.058, SD 0.140 (sign flips). Cross-check vs Nov: C0-C2, M0 identical (<1e-5 dB); flow-dependent C3/M1/M2/M3 differ up to 0.21 dB/entry (OpenCV 4.10 vs 5.1 DIS).
-- [~] S9 gate stats on VAL done: results/dec15/gates/ (all gated runs mostly favour the aligned path, mean g ~0.88-0.98 on valid pixels; corr(g, r) ~0.78 M3 / 0.85 M3F vs 0.05 M2; M3E corr(g, q_w) 0.57). Repeat on test outputs after 10189587.
+- [x] S9 gate stats on VAL and TEST done (results/dec15/gates/test_*: same pattern, corr(g,r) M3 0.81 / M3F 0.85 / M2 0.11): results/dec15/gates/ (all gated runs mostly favour the aligned path, mean g ~0.88-0.98 on valid pixels; corr(g, r) ~0.78 M3 / 0.85 M3F vs 0.05 M2; M3E corr(g, q_w) 0.57). Repeat on test outputs after 10189587.
 - [x] S14 package: ZIP built by scripts/build_package.sh; fresh-extract acceptance test PASS (10194173, results/dec15/package_fresh_test.log): env from README, 11 weight hashes OK, pytest 25 pass/4 data-skips, demo M2/M3 PeopleTalking == reported (diff 0), regenerated test tables identical. REMAINING (Zijian): upload weights_for_drive to Google Drive, put link in README.txt section 5, test download from another account, rebuild ZIP.
-- [ ] S10 SAFNet fact sheet (section-cited facts only, no prose for the report)
+- [x] S10 scaffold results/dec15/safnet_comparison_scaffold.md: our-pipeline facts only; SAFNet column left for the students (plan: both read SAFNet Sec. 3 and write it)
 
 ## Log (newest last)
 - 2026-12-15 14:58 submitted 4 paired-seed jobs.
@@ -64,3 +64,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 13:47 pkg test 10193704 failed (uv index strategy); README fixed, package rebuilt, rerun 10194173.
 - 2026-12-16 13:58 package fresh-extract test PASS.
 - 2026-12-16 14:02 test-set gate stats job 10195904 submitted.
+- 2026-12-16 14:06 test gate stats done; SAFNet scaffold written. All agent TODOs done; remaining items need Zijian/Rahil.
