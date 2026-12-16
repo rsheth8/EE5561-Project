@@ -86,3 +86,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 15:18 C123 extraction complete (1845/1845 files; download job marked FAILED only by find|head pipefail); audit resubmitted.
 - 2026-12-16 15:25 C123 audit PASS (all 27: 1080x1920, t=1,4,16, s2 0.999, ref=middle, no overlap); freeze v1 committed f80d5a4; smoke+full eval job submitted (logs/dec15/c123_run.out).
 - 2026-12-16 15:33 C123 eval job queued (est. start 17:09); tables script written.
+- 2026-12-16 15:50 C123 smoke (010) OK and reproduced identically in the full run; full eval 3/27.
