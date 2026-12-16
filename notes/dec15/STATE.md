@@ -79,3 +79,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 14:34 case panels final (10199171).
 - 2026-12-16 14:55 submitted M1/M1C seeds 5562/5563 + chained post job; wrote FOR_RAHIL_REVIEW.md.
 - 2026-12-16 15:05 Challenge123 plan written (not started).
+- 2026-12-16 15:00 M1/M1C seed jobs running; table scripts extended with paired_all.csv (M3-M2, M1C-M1, M2-M1C, M2-M1 per seed); existing tables unchanged.

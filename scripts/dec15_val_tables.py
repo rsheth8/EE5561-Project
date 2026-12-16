@@ -98,6 +98,21 @@ def main():
         summ.append(r)
     write(pd.DataFrame(summ), "seed_summary.csv", src, "sd = sample standard deviation across seeds (denominator n-1); not a standard error")
 
+    # generic per-seed paired comparisons (every seed where both models exist)
+    PAIRS = [("M3", "M2", "measured vs constant cues (same capacity)"), ("M1C", "M1", "capacity-matched adapter vs aligned baseline"),
+             ("M2", "M1C", "dual path + gate vs capacity-matched aligned"), ("M2", "M1", "dual path + gate vs aligned baseline (capacity confounded)")]
+    prow = []
+    for a, b, what in PAIRS:
+        ds = []
+        for s_ in sorted(set(runm[runm.model == a].seed) & set(runm[runm.model == b].seed)):
+            x = per[(per.model == a) & (per.seed == s_)].set_index("scene")["psnr_mu"] - per[(per.model == b) & (per.seed == s_)].set_index("scene")["psnr_mu"]
+            ds.append(x.mean())
+            prow.append({"comparison": f"{a} - {b}", "meaning": what, "seed": s_, "d_psnr_mu": float(x.mean()), "scene_wins": int((x > 0).sum())})
+        if ds:
+            prow.append({"comparison": f"{a} - {b}", "meaning": what, "seed": "mean", "d_psnr_mu": float(np.mean(ds)),
+                         "sd_across_seeds": float(np.std(ds, ddof=1)) if len(ds) > 1 else np.nan, "n_seeds": len(ds)})
+    write(pd.DataFrame(prow), "paired_all.csv", src, "d = mean over the 5 scenes of PSNR-mu(a) - PSNR-mu(b) per seed; sd = sample SD across seeds (n-1)")
+
     # single-seed controls (seed 5561)
     s1 = runm[runm.seed == 5561].set_index("model")
     ctrl = []

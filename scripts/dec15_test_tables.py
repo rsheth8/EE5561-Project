@@ -22,6 +22,7 @@ sys.path.insert(0, str(REPO))
 from hdr.metrics import METRIC_KEYS  # noqa: E402
 
 OUT = REPO / "results" / "dec15" / "test"
+SEEDS_ALL = (5561, 5562, 5563)
 GROUPS = {"EXTRA/003": "LadySitting-pair", "PAPER/LadySitting": "LadySitting-pair",
           "EXTRA/005": "PeopleStanding-pair", "PAPER/PeopleStanding": "PeopleStanding-pair"}
 HEAD = ("15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; "
@@ -93,6 +94,29 @@ def main():
         x = pdf.d_psnr_mu_13groups.values
         ss.append({"model": "d = M3 - M2 (13 groups)", "n_seeds": len(x), "psnr_mu_all15_mean": x.mean(), "psnr_mu_all15_sd": x.std(ddof=1) if len(x) > 1 else np.nan})
     write(pd.DataFrame(ss), "seed_summary.csv", src, "sd = sample SD across seeds (n-1)")
+
+    def runcol(m, s_):
+        c = f"{m}_s{int(s_)}"
+        if c in piv.columns:
+            return c
+        return m if (m in piv.columns and int(s_) == 5561) else None
+    PAIRS = [("M3", "M2"), ("M1C", "M1"), ("M2", "M1C"), ("M2", "M1")]
+    prow = []
+    for a, b in PAIRS:
+        ds = []
+        for s_ in SEEDS_ALL:
+            ca, cb = runcol(a, s_), runcol(b, s_)
+            if ca is None or cb is None:
+                continue
+            x = piv[ca] - piv[cb]
+            xg = x.groupby(x.index.map(lambda e: GROUPS.get(e, e))).mean()
+            ds.append(x.mean())
+            prow.append({"comparison": f"{a} - {b}", "seed": int(s_), "d_psnr_mu_all15": x.mean(), "d_psnr_mu_13groups": xg.mean(),
+                         "wins": int((x > 0).sum()), "losses": int((x < 0).sum())})
+        if ds:
+            prow.append({"comparison": f"{a} - {b}", "seed": "mean", "d_psnr_mu_all15": float(np.mean(ds)),
+                         "sd_across_seeds": float(np.std(ds, ddof=1)) if len(ds) > 1 else np.nan, "n_seeds": len(ds)})
+    write(pd.DataFrame(prow), "paired_all.csv", src, "per-seed paired differences over all 15 entries; sd = sample SD across seeds (n-1)")
 
     m15 = piv.mean()
     ctrl = []
