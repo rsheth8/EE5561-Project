@@ -35,7 +35,7 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - [ ] S5 C1/C2 audit tooling (synthetic radiometry, pixel trace, per-region counts) -> results/dec15/c12_audit/
 - [x] S8 val analysis: results/dec15/val/ (per_scene, per_run_mean, paired_M3_minus_M2, seed_summary, controls, paired_seeds.png, manifest.json) from runs/dec15-val-eval/20261216-125609 (eval == training val log, max diff 0). d_s = -0.043/-0.164/-0.045, mean -0.084, sample SD 0.069. Duplicate-group sensitivity is a TEST-set item, do with test eval.
 - [ ] S8 test eval: freeze committed f86ba43 (results/dec15/test_freeze.json) BEFORE scoring; scripts/dec15_test_eval.py + scripts/dec15_test_tables.py; job 10189587 -> runs/dec15-test-eval/; then run tables script
-- [ ] S9 gate statistics on valid pixels (mean g, near-0/1 fractions, bright vs usable reference)
+- [~] S9 gate stats on VAL done: results/dec15/gates/ (all gated runs mostly favour the aligned path, mean g ~0.88-0.98 on valid pixels; corr(g, r) ~0.78 M3 / 0.85 M3F vs 0.05 M2; M3E corr(g, q_w) 0.57). Repeat on test outputs after 10189587.
 - [ ] S14 package: README.txt, demo.py (standalone inference from a weight file), manifests, portable paths, fresh-extract test
 - [ ] S10 SAFNet fact sheet (section-cited facts only, no prose for the report)
 
@@ -50,3 +50,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 12:57 repro M2/M3 PASS (bit-identical); val eval of 11 runs running in 10188715; wrote scripts/dec15_val_tables.py.
 - 2026-12-16 13:03 val eval of 11 runs COMPLETED (10188715); val tables written. Next: test protocol for new runs.
 - 2026-12-16 13:15 test freeze committed (f86ba43); test eval job 10189587 pending; tables script written.
+- 2026-12-16 13:10 gate stats on val written (scripts/dec15_gate_stats.py); test job 10189587 est. start 14:19.
