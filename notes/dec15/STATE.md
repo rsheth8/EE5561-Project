@@ -94,3 +94,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-17 14:20 tables regenerated with 15 runs (val, test, C123). Freeze v2 files (written by the jobs before scoring: test freeze 22:02:36 < test eval start 22:02:44; C123 freeze 22:14:08 < eval 22:14:14) copied to results/dec15/{test_freeze_v2.json,c123/c123_freeze_v2.json}; they were committed after scoring (job-generated), disclosed here.
 - 2026-12-17 14:25 weights_for_drive now 15 files; package rebuilt.
 - 2026-12-17 Drive link added to README.txt, package rebuilt; anonymous access redirects to Google sign-in (sharing not 'anyone with the link'?) - told Zijian.
+- 2026-12-17 14:43 pushed to GitHub (Zijian's request): branch dec-final + main fast-forwarded 79edbd4..ff7f2e8; verify_handoff PASS before push.
