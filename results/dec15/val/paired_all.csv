@@ -1,12 +1,18 @@
-# 5 validation scenes (025, 045, 051, 056, 062), full image, no border excluded, mu = 5000; checkpoint = best mean val PSNR-mu among eval steps <= 50000; single evaluation environment (torch 2.7.1+cu126, OpenCV 5.1.0, A100, cuDNN deterministic); source run runs/dec15-val-eval/20261216-125609; d = mean over the 5 scenes of PSNR-mu(a) - PSNR-mu(b) per seed; sd = sample SD across seeds (n-1)
+# 5 validation scenes (025, 045, 051, 056, 062), full image, no border excluded, mu = 5000; checkpoint = best mean val PSNR-mu among eval steps <= 50000; single evaluation environment (torch 2.7.1+cu126, OpenCV 5.1.0, A100, cuDNN deterministic); source run runs/dec16-val-eval/20261216-215924; d = mean over the 5 scenes of PSNR-mu(a) - PSNR-mu(b) per seed; sd = sample SD across seeds (n-1)
 comparison,meaning,seed,d_psnr_mu,scene_wins,sd_across_seeds,n_seeds
 M3 - M2,measured vs constant cues (same capacity),5561,-0.04318001070526804,1.0,,
 M3 - M2,measured vs constant cues (same capacity),5562,-0.16441680746558945,1.0,,
 M3 - M2,measured vs constant cues (same capacity),5563,-0.045313654206535145,1.0,,
 M3 - M2,measured vs constant cues (same capacity),mean,-0.08430349079246423,,0.06938836890952228,3.0
 M1C - M1,capacity-matched adapter vs aligned baseline,5561,0.3420268186277923,4.0,,
-M1C - M1,capacity-matched adapter vs aligned baseline,mean,0.3420268186277923,,,1.0
+M1C - M1,capacity-matched adapter vs aligned baseline,5562,0.17219475629231482,2.0,,
+M1C - M1,capacity-matched adapter vs aligned baseline,5563,0.8720501525206416,4.0,,
+M1C - M1,capacity-matched adapter vs aligned baseline,mean,0.4620905758135829,,0.3650491381302706,3.0
 M2 - M1C,dual path + gate vs capacity-matched aligned,5561,0.5713508414994578,5.0,,
-M2 - M1C,dual path + gate vs capacity-matched aligned,mean,0.5713508414994578,,,1.0
+M2 - M1C,dual path + gate vs capacity-matched aligned,5562,0.9398949002111194,5.0,,
+M2 - M1C,dual path + gate vs capacity-matched aligned,5563,0.47684777835582964,4.0,,
+M2 - M1C,dual path + gate vs capacity-matched aligned,mean,0.6626978400221356,,0.2446658228460679,3.0
 M2 - M1,dual path + gate vs aligned baseline (capacity confounded),5561,0.9133776601272501,5.0,,
-M2 - M1,dual path + gate vs aligned baseline (capacity confounded),mean,0.9133776601272501,,,1.0
+M2 - M1,dual path + gate vs aligned baseline (capacity confounded),5562,1.1120896565034344,5.0,,
+M2 - M1,dual path + gate vs aligned baseline (capacity confounded),5563,1.3488979308764713,5.0,,
+M2 - M1,dual path + gate vs aligned baseline (capacity confounded),mean,1.1247884158357184,,0.21803765827215074,3.0

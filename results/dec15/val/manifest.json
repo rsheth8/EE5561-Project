@@ -1,5 +1,5 @@
 {
-  "source_eval_run": "runs/dec15-val-eval/20261216-125609",
+  "source_eval_run": "runs/dec16-val-eval/20261216-215924",
   "selection_rule": "best mean val PSNR-mu among eval steps <= 50000",
   "runs": {
     "M0": {
@@ -133,6 +133,54 @@
       "checkpoint_sha256": "fdd49659933bfa42ed566b33b68bce8e7125743a897a759334a9d3722158e25e",
       "train_git": "3050238a55b219ecd3bc7c52411df7cea3a9c50d",
       "slurm_job": "10106473"
+    },
+    "M1_s5562": {
+      "variant": "M1",
+      "exp": "seed_M1_s5562",
+      "run_dir": "runs/seed_M1_s5562/20261216-145125",
+      "config_file": "configs/dec15/seed_M1_s5562.json",
+      "seed": 5562,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1_s5562/20261216-145125/step_050000.pt",
+      "checkpoint_sha256": "fc3b0baa6c619f593989cd3a50fffe71b309b64f2cec6f20bfbbcbb73ae65b9d",
+      "train_git": "e7dc47c0772d0db9c98051ff029303d41e80a5a9",
+      "slurm_job": "10201801"
+    },
+    "M1_s5563": {
+      "variant": "M1",
+      "exp": "seed_M1_s5563",
+      "run_dir": "runs/seed_M1_s5563/20261216-145123",
+      "config_file": "configs/dec15/seed_M1_s5563.json",
+      "seed": 5563,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1_s5563/20261216-145123/step_050000.pt",
+      "checkpoint_sha256": "43cb9face71bbc181eb92558f9694d5c53df027833b8376d6213d75c84fac86d",
+      "train_git": "e7dc47c0772d0db9c98051ff029303d41e80a5a9",
+      "slurm_job": "10201802"
+    },
+    "M1C_s5562": {
+      "variant": "M1C",
+      "exp": "seed_M1C_s5562",
+      "run_dir": "runs/seed_M1C_s5562/20261216-145119",
+      "config_file": "configs/dec15/seed_M1C_s5562.json",
+      "seed": 5562,
+      "selected_step": 30000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1C_s5562/20261216-145119/step_030000.pt",
+      "checkpoint_sha256": "b66c54050eba6698205829218f729765e91b9ba624f82c4881bc0c0f1dfc3726",
+      "train_git": "e7dc47c0772d0db9c98051ff029303d41e80a5a9",
+      "slurm_job": "10201803"
+    },
+    "M1C_s5563": {
+      "variant": "M1C",
+      "exp": "seed_M1C_s5563",
+      "run_dir": "runs/seed_M1C_s5563/20261216-145132",
+      "config_file": "configs/dec15/seed_M1C_s5563.json",
+      "seed": 5563,
+      "selected_step": 44000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1C_s5563/20261216-145132/step_044000.pt",
+      "checkpoint_sha256": "257077b07f8710bcfa5620397e10e1c2487e7ef9251d10e83c5b57d06d9e0085",
+      "train_git": "e7dc47c0772d0db9c98051ff029303d41e80a5a9",
+      "slurm_job": "10201804"
     }
   }
 }

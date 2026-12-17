@@ -1,4 +1,4 @@
-# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec15-test-eval/20261216-131050
+# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec16-test-eval/20261216-220244
 comparison,d_psnr_mu_all15,wins,status
 M3E_s5561 - M2_s5561,-0.2732846348161573,3,"exploratory, one seed"
 M3F_s5561 - M2_s5561,-0.4719657181706083,4,"exploratory, one seed"

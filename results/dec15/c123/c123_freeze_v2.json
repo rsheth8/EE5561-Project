@@ -1,0 +1,93 @@
+{
+  "frozen_at": "2026-12-16T22:14:08",
+  "purpose": "Frozen cross-dataset evaluation on the Challenge123 TEST split (27 samples) of checkpoints trained only on Kalantari, plus C0-C3. No training, tuning, threshold or checkpoint changes. Not comparable to SAFNet's published scores (SAFNet trained on Challenge123 training data).",
+  "decision": "Zijian, 2026-12-16 15:00 CST: go; licence/out-of-distribution/tiling questions answered as recommended (notes/dec15/CHALLENGE123_PLAN.md)",
+  "c123": {
+    "test_dir": "/projects/standard/ee5561/shared/zha00175_hdr/challenge123/raw/Test",
+    "samples": [
+      "010",
+      "016",
+      "037",
+      "042",
+      "050",
+      "055",
+      "063",
+      "064",
+      "066",
+      "067",
+      "071",
+      "073",
+      "079",
+      "091",
+      "092",
+      "098",
+      "101",
+      "102",
+      "106",
+      "114",
+      "121",
+      "125",
+      "128",
+      "132",
+      "134",
+      "136",
+      "138"
+    ],
+    "zip_sha256": "3d5af1790b3d8da38363709ba34b95e8a1065299969ad84b5a145d8acdd23c0a",
+    "audit": "results/dec15/c123/audit/audit_summary.json (all gates G1-G7 passed before any model output)",
+    "conventions": "LDR / 65535; t = 2^(e - min e); radiance L^2.2 / t; middle frame = reference",
+    "resolution": "1080x1920 for all 27 (2.07 MP): no tiling (rule: >6 MP)",
+    "exposures": "t = 1, 4, 16 for all 27"
+  },
+  "runs": {
+    "M1_s5562": {
+      "variant": "M1",
+      "seed": 5562,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1_s5562/20261216-145125/step_050000.pt",
+      "checkpoint_sha256": "fc3b0baa6c619f593989cd3a50fffe71b309b64f2cec6f20bfbbcbb73ae65b9d"
+    },
+    "M1_s5563": {
+      "variant": "M1",
+      "seed": 5563,
+      "selected_step": 50000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1_s5563/20261216-145123/step_050000.pt",
+      "checkpoint_sha256": "43cb9face71bbc181eb92558f9694d5c53df027833b8376d6213d75c84fac86d"
+    },
+    "M1C_s5562": {
+      "variant": "M1C",
+      "seed": 5562,
+      "selected_step": 30000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1C_s5562/20261216-145119/step_030000.pt",
+      "checkpoint_sha256": "b66c54050eba6698205829218f729765e91b9ba624f82c4881bc0c0f1dfc3726"
+    },
+    "M1C_s5563": {
+      "variant": "M1C",
+      "seed": 5563,
+      "selected_step": 44000,
+      "checkpoint": "/projects/standard/ee5561/shared/zha00175_hdr/checkpoints/seed_M1C_s5563/20261216-145132/step_044000.pt",
+      "checkpoint_sha256": "257077b07f8710bcfa5620397e10e1c2487e7ef9251d10e83c5b57d06d9e0085"
+    }
+  },
+  "selection_rule": "best mean val PSNR-mu among eval steps <= 50000 (validation only; fixed before this file)",
+  "classical": {
+    "methods": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "constants_file": "configs/classical.json"
+  },
+  "metrics": "hdr.metrics.all_metrics: PSNR-L, SSIM-L on clip(H,0,1); PSNR-mu, SSIM-mu on mu-law (mu=5000). Primary: PSNR-mu.",
+  "aggregation": {
+    "primary": "equal-sample mean over all 27 test samples for each method",
+    "paired": "for each seed with both M2 and M3: d_s = mean over samples of PSNRmu(M3_s) - PSNRmu(M2_s); mean and sample SD (n-1) across seeds; wins/losses",
+    "other_pairs": "M1C-M1, M2-M1C, M2-M1 per available seed, same way"
+  },
+  "smoke": "sample 010 is evaluated first as a pipeline check (all methods); disclosed as seen first; no change of any setting may follow from it except fixing a crash",
+  "version": 2,
+  "v1_note": "11 runs of results/dec15/test_freeze.json; M1/M1C seeds 5562/5563 will be added as a v2 with identical rules after their validation selection.",
+  "git_commit_of_freeze": "d3b24cee47cac6749bfb59bf1db9c5a20dbbab32",
+  "v2_note": "Same rules and samples as c123_freeze_v1.json; only the 4 new runs (validation-selected in runs/dec16-freeze/test_freeze_v2_20261216-220236.json). Tables combine v1 and v2 rows."
+}

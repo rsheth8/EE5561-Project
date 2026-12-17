@@ -41,9 +41,9 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 
 - [x] S9b diagnostic figure panels DONE results/dec15/cases/ (6 cases + crop_manifest.json; ManStanding is both align_hurts and m3_wins; in EXTRA/006 the input-only crop favours M3 slightly although the entry loses -0.41 dB). Was: (plan step 9; prepared for Rahil): PeopleTalking crop + transparently chosen cases (useful aligned, harmful aligned, bright reference, M3 loss/ambiguous); inputs, target, C0-C3, M2/M3, mu error maps (shared scale), cue maps, g1/g3; crop manifest with selection rules
 - [x] S5.6 C3 checks PASS on all 5 val scenes x 2 frames (results/dec15/c12_audit/D_c3_checks.csv): warped err << unwarped and << negated flow; H ratio matches t ratio; invalid samples 0; warp/convert order changes C3 by ~3e-4 mu
-- [~] S11 Challenge123 v1 DONE (results/dec15/c123/: 27x15=405 rows; M3-M2 = -0.249/-0.285/+0.242, mean -0.097 +/- 0.295; M1-M0 +2.80; C3 35.04 > C0 32.42; M1C 37.98 > M2 37.76 single seed). v2 (4 new runs) job 10207160 afterok 10201805. Was: GO (Zijian 15:00 Dec 16, all 3 questions as recommended). Phases in notes/dec15/CHALLENGE123_PLAN.md; data in $HDR_STORE/challenge123/ (own dir, untrusted); gate after audit; cut-off Dec 17 12:00
+- [x] S11 Challenge123 v1+v2 DONE (results/dec15/c123/: 27x15=405 rows; M3-M2 = -0.249/-0.285/+0.242, mean -0.097 +/- 0.295; M1-M0 +2.80; C3 35.04 > C0 32.42; M1C 37.98 > M2 37.76 single seed). v2 (4 new runs) job 10207160 afterok 10201805. Was: GO (Zijian 15:00 Dec 16, all 3 questions as recommended). Phases in notes/dec15/CHALLENGE123_PLAN.md; data in $HDR_STORE/challenge123/ (own dir, untrusted); gate after audit; cut-off Dec 17 12:00
 
-- [ ] S6b M1/M1C seeds 5562/5563 (Zijian Dec 16: run experiments first, mark for Rahil): jobs 10201801-04; post job 10201805 (val eval 15 runs -> freeze v2 -> test eval); then extend tables (paired M1C-M1, M2-M1C per seed)
+- [x] S6b M1/M1C seeds 5562/5563 DONE (trained by 21:58 Dec 16; val/test/C123 evaluated by 22:24 via chained Slurm jobs; tables regenerated Dec 17 14:20). Was: (Zijian Dec 16: run experiments first, mark for Rahil): jobs 10201801-04; post job 10201805 (val eval 15 runs -> freeze v2 -> test eval); then extend tables (paired M1C-M1, M2-M1C per seed)
 - [x] FOR RAHIL: notes/dec15/FOR_RAHIL_REVIEW.md (M1C design NEEDS AGREEMENT, C1/C2 finding his, case panels, results to check, contributions); banner in README.md
 
 ## Log (newest last)
@@ -90,3 +90,5 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 16:12 C123 v1 eval COMPLETE + tables; v2 chained (10207160).
 - 2026-12-16 16:20 C123 case panels job 10208865 submitted.
 - 2026-12-16 16:20 C123 case panels done (results/dec15/c123/cases/: 091 align_helps +9.77 dB, 050 m3_loses -1.14, 073 m3_wins +0.98).
+- GAP 2: session cron did not fire 2026-12-16 18:26 -> 2026-12-17 14:17 (session disconnected); Slurm chain completed everything meanwhile.
+- 2026-12-17 14:20 tables regenerated with 15 runs (val, test, C123). Freeze v2 files (written by the jobs before scoring: test freeze 22:02:36 < test eval start 22:02:44; C123 freeze 22:14:08 < eval 22:14:14) copied to results/dec15/{test_freeze_v2.json,c123/c123_freeze_v2.json}; they were committed after scoring (job-generated), disclosed here.

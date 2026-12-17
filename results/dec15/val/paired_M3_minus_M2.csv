@@ -1,4 +1,4 @@
-# 5 validation scenes (025, 045, 051, 056, 062), full image, no border excluded, mu = 5000; checkpoint = best mean val PSNR-mu among eval steps <= 50000; single evaluation environment (torch 2.7.1+cu126, OpenCV 5.1.0, A100, cuDNN deterministic); source run runs/dec15-val-eval/20261216-125609; rows without scene = d_s (mean over scenes of M3_s - M2_s); rows with scene = per-scene differences (not independent repetitions)
+# 5 validation scenes (025, 045, 051, 056, 062), full image, no border excluded, mu = 5000; checkpoint = best mean val PSNR-mu among eval steps <= 50000; single evaluation environment (torch 2.7.1+cu126, OpenCV 5.1.0, A100, cuDNN deterministic); source run runs/dec16-val-eval/20261216-215924; rows without scene = d_s (mean over scenes of M3_s - M2_s); rows with scene = per-scene differences (not independent repetitions)
 seed,d_psnr_l,d_psnr_mu,d_ssim_l,d_ssim_mu,scene_wins_psnr_mu,n_scenes,scene
 5561,-0.4854699056271016,-0.04318001070526804,-1.9723401462434786e-05,8.455779761917804e-06,1.0,5.0,
 5561,-0.5910372735563101,-0.11124203767728602,-8.288744402762394e-05,-8.645365709325503e-05,,,025

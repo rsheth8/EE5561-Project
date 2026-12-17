@@ -1,4 +1,4 @@
-# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec15-test-eval/20261216-131050; per-entry differences; entries are correlated, not independent repetitions
+# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec16-test-eval/20261216-220244; per-entry differences; entries are correlated, not independent repetitions
 seed,entry,d_psnr_mu
 5561,EXTRA/001,0.18076601972343553
 5561,EXTRA/002,-0.14062218445791785

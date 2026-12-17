@@ -1,12 +1,18 @@
-# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec15-test-eval/20261216-131050; per-seed paired differences over all 15 entries; sd = sample SD across seeds (n-1)
+# 15-entry Kalantari test archive (5 PAPER + 10 EXTRA), full image, mu = 5000, equal-entry means; runtime torch 2.7.1+cu126 / OpenCV 5.1.0 (differs from November cu118 / OpenCV 4.10.0 test run); test entries were already inspected in November (not an untouched holdout); run list and rules frozen in results/dec15/test_freeze.json before scoring; source runs/dec16-test-eval/20261216-220244; per-seed paired differences over all 15 entries; sd = sample SD across seeds (n-1)
 comparison,seed,d_psnr_mu_all15,d_psnr_mu_13groups,wins,losses,sd_across_seeds,n_seeds
 M3 - M2,5561,0.08852458424811308,0.1022436380299175,9.0,6.0,,
 M3 - M2,5562,0.17922922975952957,0.2284483649214206,8.0,7.0,,
 M3 - M2,5563,-0.09509669694081993,-0.07566580774864426,3.0,12.0,,
 M3 - M2,mean,0.05755237235560757,,,,0.13976099937799913,3.0
 M1C - M1,5561,0.4684769065686159,0.4815374243168057,12.0,3.0,,
-M1C - M1,mean,0.4684769065686159,,,,,1.0
+M1C - M1,5562,-0.045134992535169734,-0.13035883400565715,9.0,6.0,,
+M1C - M1,5563,0.2557360096002829,0.196930853942266,8.0,7.0,,
+M1C - M1,mean,0.2263593078779097,,,,0.2580630517495933,3.0
 M2 - M1C,5561,0.01200373518832123,-0.01594771718007893,9.0,6.0,,
-M2 - M1C,mean,0.01200373518832123,,,,,1.0
+M2 - M1C,5562,0.7552992735414719,0.7830619194254113,14.0,1.0,,
+M2 - M1C,5563,0.15624328817791547,0.15954195950421707,12.0,3.0,,
+M2 - M1C,mean,0.30784876563590285,,,,0.39415762066763754,3.0
 M2 - M1,5561,0.48048064175693717,0.46558970713672676,14.0,1.0,,
-M2 - M1,mean,0.48048064175693717,,,,,1.0
+M2 - M1,5562,0.7101642810063021,0.6527030854197542,11.0,4.0,,
+M2 - M1,5563,0.41197929777819836,0.35647281344648307,12.0,3.0,,
+M2 - M1,mean,0.5342080735138126,,,,0.15618434219882096,3.0

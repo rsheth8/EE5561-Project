@@ -1,6 +1,6 @@
-# Challenge123 TEST split (27 samples, 1080x1920, t = 1/4/16), full image, mu = 5000, equal-sample means; checkpoints trained only on Kalantari (frozen cross-dataset evaluation, no tuning; not comparable to SAFNet's published scores); rules frozen before any output (results/dec15/c123/c123_freeze_v*.json); runtime torch 2.7.1+cu126 / OpenCV 5.1.0; sources runs/c123-eval/20261216-154614; sd = sample SD across seeds (n-1)
+# Challenge123 TEST split (27 samples, 1080x1920, t = 1/4/16), full image, mu = 5000, equal-sample means; checkpoints trained only on Kalantari (frozen cross-dataset evaluation, no tuning; not comparable to SAFNet's published scores); rules frozen before any output (results/dec15/c123/c123_freeze_v*.json); runtime torch 2.7.1+cu126 / OpenCV 5.1.0; sources runs/c123-eval/20261216-154614, runs/c123-eval-v2/20261216-221414; sd = sample SD across seeds (n-1)
 model,n_seeds,psnr_mu_mean,psnr_mu_sd
-M1,1,37.550678471723835,
-M1C,1,37.977333883022446,
+M1,3,37.42888542787682,0.35154032911340866
+M1C,3,38.06533640594511,0.37764006259545024
 M2,3,37.373571644889275,0.3474396159094324
 M3,3,37.27643771039025,0.26722750093944014
