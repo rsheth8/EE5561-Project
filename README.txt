@@ -82,7 +82,7 @@ to its config, run directory, selected step and checkpoint SHA-256.
 
 5. TRAINED WEIGHTS
 ------------------
-  Google Drive folder: <<LINK TO BE ADDED BEFORE SUBMISSION>>
+  Google Drive folder: https://drive.google.com/drive/folders/1WvsxSViOn09b8Cw9JwMRC_Zrejqb6Tto?usp=sharing
   It contains one file per reported trained model, named <model>_s<seed>.pt, plus SHA256SUMS.
   weights/MANIFEST.csv (in this package) lists for each file: model, seed, config, training
   run, selected step, SHA-256. Check after download:
