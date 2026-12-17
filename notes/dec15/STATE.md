@@ -92,3 +92,4 @@ the next commit); runs/seed_* in the main checkout are symlinks to them. Checkpo
 - 2026-12-16 16:20 C123 case panels done (results/dec15/c123/cases/: 091 align_helps +9.77 dB, 050 m3_loses -1.14, 073 m3_wins +0.98).
 - GAP 2: session cron did not fire 2026-12-16 18:26 -> 2026-12-17 14:17 (session disconnected); Slurm chain completed everything meanwhile.
 - 2026-12-17 14:20 tables regenerated with 15 runs (val, test, C123). Freeze v2 files (written by the jobs before scoring: test freeze 22:02:36 < test eval start 22:02:44; C123 freeze 22:14:08 < eval 22:14:14) copied to results/dec15/{test_freeze_v2.json,c123/c123_freeze_v2.json}; they were committed after scoring (job-generated), disclosed here.
+- 2026-12-17 14:25 weights_for_drive now 15 files; package rebuilt.
